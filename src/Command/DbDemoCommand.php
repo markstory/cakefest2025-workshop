@@ -9,6 +9,7 @@ use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOptionParser;
 use Cake\Database\Schema\TableSchema;
 use Cake\Datasource\ConnectionManager;
+use Cake\Mailer\Mailer;
 
 /**
  * DbDemo command.
@@ -66,6 +67,8 @@ class DbDemoCommand extends Command
     {
         $table = $this->fetchTable('Users');
 
+        // Database Improvements //
+
         // Query optimizer hints (MySQL)
         $query = $table->find()
             ->contain('Emails')
@@ -93,14 +96,83 @@ class DbDemoCommand extends Command
         $dialect = ConnectionManager::get('test')->getDriver()->schemaDialect();
 
         // Get a TableSchema instance
+        /** @var \Cake\Database\Schema\TableSchema $schema */
         $schema = $dialect->describe('emails');
 
         // Access indexes as objects
         $index = $schema->index('is_verified');
+        debug($index->getColumns());
 
-        // // This works on all sql dialects now.
-        // $keyExists = $dialect->hasForeignKey('stores', name: 'owner_fk');
+        // Same for foreign keys and unique keys
+        $fk = $schema->constraint('user_id_fk');
+        $unique = $schema->constraint('email_unique_idx');
 
-        // $ = $dialect->hasForeignKey('stores', name: 'owner_fk');
+        // And for columns
+        $col = $schema->column('email');
+
+        // Column, Constraint and Index objects can be converted to arrays
+        debug([$col->toArray(), $fk->toArray(), $unique->toArray()]);
+
+        // Unfortunately, you can't add Index, Column, Constraint objects back
+        // into TableSchema :( That will come in 6.0
+
+        // New lower level APIs for interacting with schema
+        $tableExists = $dialect->hasTable('emails');
+        $keyExists = $dialect->hasForeignKey('stores', name: 'owner_fk');
+        $indexExists = $dialect->hasIndex('emails', name: 'is_verified');
+        $columnExists = $dialect->hasColumn('emails', 'is_verified');
+        debug([$tableExists, $keyExists, $indexExists, $columnExists]);
+
+        // These methods bring in good ideas from migrations.
+        // They will also help maintain compatibility with migrations.
+
+        // Console Improvements //
+
+        // FrankenPHP support in local server
+        // > bin/cake server --frankenphp
+
+        // FrankenPHP is a go/caddy application server that fills
+        // the same role as PHP-FPM & nginx as an application server.
+        // FrankenPHP is great for containerized environments,
+        // and it should be operated behind a webserver
+
+
+        // TreeHelper
+        // Ideal for outputing tree shaped structures like filesystem trees, or object graphs.
+        $tree = [
+            'one',
+            'two' => [
+                'two_1' => ['two_1_1', 'two_1_2'],
+                'two_2' => ['two_2_1', 'two_2_2'],
+            ],
+        ];
+        $this->helper('Tree')->output($tree);
+        /*
+        '├── one',
+        '└── two',
+        '    ├── two_1',
+        '    │   ├── two_1_1',
+        '    │   └── two_1_2',
+        '    └── two_2',
+        '        ├── two_2_1',
+        '        └── two_2_2',
+        */
+
+
+        // Email //
+
+        // addAttachment() gives a fluent interface for adding attachments incrementally.
+        $mailer = new Mailer();
+        $mailer->addAttachment('path/to/attachment.jpg', name: 'photo.jpg', mimetype: 'image/jpeg');
+
+
+        // View Helpers
+        //
+        // Same as postLink() but uses a simulated DELETE request instead.
+        $this->Form->deleteLink(...);
+
+        // Create a Javascript import map for ES6 modules
+        // I'll demo this later.
+        $this->Html->importMap($map);
     }
 }
