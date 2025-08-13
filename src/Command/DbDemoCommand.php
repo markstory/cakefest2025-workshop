@@ -10,6 +10,7 @@ use Cake\Console\ConsoleOptionParser;
 use Cake\Database\Schema\TableSchema;
 use Cake\Datasource\ConnectionManager;
 use Cake\Mailer\Mailer;
+use Cake\View\View;
 
 /**
  * DbDemo command.
@@ -146,7 +147,7 @@ class DbDemoCommand extends Command
                 'two_2' => ['two_2_1', 'two_2_2'],
             ],
         ];
-        $this->helper('Tree')->output($tree);
+        $io->helper('Tree')->output($tree);
         /*
         '├── one',
         '└── two',
@@ -165,14 +166,19 @@ class DbDemoCommand extends Command
         $mailer = new Mailer();
         $mailer->addAttachment('path/to/attachment.jpg', name: 'photo.jpg', mimetype: 'image/jpeg');
 
+        // View Helpers //
+        $view = new View();
+        $view->loadHelper('Form');
+        $view->loadHelper('Html');
 
-        // View Helpers
-        //
         // Same as postLink() but uses a simulated DELETE request instead.
-        $this->Form->deleteLink(...);
+        $view->Form->deleteLink(...);
 
         // Create a Javascript import map for ES6 modules
         // I'll demo this later.
-        $this->Html->importMap($map);
+        $view->Html->importMap($map);
+
+        // Authentication improvements //
+
     }
 }
