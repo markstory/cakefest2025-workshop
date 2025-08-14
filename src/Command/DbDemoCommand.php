@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Command;
 
+use Authentication\AuthenticationService;
 use Cake\Command\Command;
 use Cake\Console\Arguments;
 use Cake\Console\ConsoleIo;
@@ -178,7 +179,30 @@ class DbDemoCommand extends Command
         // I'll demo this later.
         $view->Html->importMap($map);
 
-        // Authentication improvements //
 
+        // Authentication improvements //
+        $authentication = new AuthenticationService();
+
+        // Shared Identifiers are deprecated
+        // Don't do this anymore.
+        $authentication->loadIdentifier('Authentication.Password');
+
+        // Instead define an identifier with the Authenticator
+        $authentication->loadAuthenticator('Authentication.Session', [
+            'identifier' => 'Authentication.Password',
+        ]);
+
+        // PrimaryKeySessionAuthenticator
+        // Instead of storing the username and/or password in the session, only
+        // the primary key is stored. On each request the record is reloaded,
+        // avoiding problems with stale entities in sessions.
+        $authentication->loadAuthenticator('Authentication.PrimaryKeySession', [
+            'identifier' => 'Authentication.Password',
+        ]);
+
+        // unauthenticatedRedirect as a URL array
+        $authentication->setConfig('unauthenticatedRedirect', [
+            '_name' => 'users:login',
+        ]);
     }
 }
