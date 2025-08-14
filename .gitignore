@@ -7,6 +7,11 @@
 /vendor/*
 /webroot/css/cake.css
 
+# App databases #
+#################
+/app.sqlite
+/tests.sqlite
+
 # OS generated files #
 ######################
 .DS_Store
