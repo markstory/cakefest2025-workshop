@@ -6,7 +6,7 @@ CREATE TABLE users (
     name VARCHAR,
     last_active DATETIME,
     created DATETIME,
-    updated DATETIME,
+    modified DATETIME,
     UNIQUE(email)
 );
 CREATE TABLE organizations (
@@ -14,7 +14,7 @@ CREATE TABLE organizations (
     slug VARCHAR NOT NULL UNIQUE,
     name VARCHAR,
     created DATETIME,
-    updated DATETIME,
+    modified DATETIME,
     UNIQUE(slug)
 );
 CREATE TABLE organization_members (
