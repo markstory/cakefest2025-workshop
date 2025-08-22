@@ -204,5 +204,24 @@ class DbDemoCommand extends Command
         $authentication->setConfig('unauthenticatedRedirect', [
             '_name' => 'users:login',
         ]);
+
+        // Migrations //
+
+        // Migrations now uses cakephp/database for all of its schema reflection and generation.
+        // The APIs between migrations and the database package are now the same.
+        function up(): void
+        {
+            $this->table('locations')
+                ->addColumn('location_point', 'point', [
+                    'default' => null,
+                    'null' => false,
+                ])
+                ->addColumn('delivery_area', 'polygon', [
+                    'default' => null,
+                    'null' => true,
+                ])
+                ->addColumn('opening_year', 'year')
+                ->save();
+        }
     }
 }
