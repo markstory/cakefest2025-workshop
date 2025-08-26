@@ -119,3 +119,9 @@
     color: #d33d44;
     content: "\0057";
 }
+
+body,
+html {
+    height: 100%;
+    overflow: auto;
+}

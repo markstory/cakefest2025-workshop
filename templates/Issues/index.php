@@ -5,7 +5,7 @@
  */
 ?>
 <div class="issues index content">
-    <div class="py-5 flex justify-between items-center">
+    <div class="py-3 pb-5 flex justify-between items-center">
         <h3 class="text-xl"><?= __('Issues') ?></h3>
         <?= $this->Html->link( __('New Issue'), ['action' => 'add'], ['class' => 'rounded-md hover:bg-red-50 p-2']) ?>
     </div>

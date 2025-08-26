@@ -34,20 +34,21 @@ $cakeDescription = 'CakePHP: the rapid development php framework';
     <?= $this->fetch('script') ?>
 </head>
 <body>
-    <nav class="bg-amber-50 border-b border-red-600">
-        <div class="flex justify-between max-w-4xl mx-auto py-4">
+<div class="flex gap-2 h-full">
+    <nav class="basis-1/5 bg-amber-50 border-r border-red-600 p-3">
+        <div class="flex flex-col justify-between">
             <div class="top-nav-title">
                     <a class="text-xl" href="<?= $this->Url->build('/') ?>">
                         <span class="text-gray-700 font-bold">Cake</span><span class="text-red-800 font-bold">PHP</span>
                     </a>
             </div>
-            <div class="flex gap-2">
+            <div class="flex flex-col gap-2 pt-4">
                 <?= $this->Html->link('Docs', 'https://book.cakephp.org/5/', ['target' => '_blank', 'rel' => 'noopener']) ?>
                 <?= $this->Html->link('Api', 'https://api.cakephp.org/', ['target' => '_blank', 'rel' => 'noopener']) ?>
             </div>
         </div>
     </nav>
-    <main class="main max-w-4xl mx-auto">
+    <main class="basis-4/5 grow max-w-4xl mx-auto">
         <div class="container">
             <?= $this->Flash->render() ?>
             <?= $this->fetch('content') ?>
