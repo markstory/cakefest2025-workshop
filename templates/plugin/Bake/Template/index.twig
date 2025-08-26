@@ -19,20 +19,38 @@
  * @var iterable<\{{ entityClass }}> ${{ pluralVar }}
  */
 ?>
-<div class="{{ pluralVar }} index content">
+<div>
+{% set done = [] %}
+{#
+TODO replace this with a hook system on `modelObject` that allows a custom list of fields to be returned
+
+interface BakeAwareModelInterface
+{
+    /**
+     * Get a list of fields for a specific template.
+     */
+    public function getFields(string $templateName): array;
+}
+
+If a model doesn't implement this interface, then fallback to the current logic.
+This method also needs to know which template is being rendered I think.
+
+#}
 {% set fields = Bake.filterFields(fields, schema, modelObject, indexColumns, ['binary', 'text']) %}
+{% set skipFields = ['id', 'slug'] %}
     <div class="py-3 pb-5 flex justify-between items-center">
         <h3 class="text-xl"><?= __('{{ pluralHumanName }}') ?></h3>
         <?= $this->Html->link( __('New {{ singularHumanName }}'), ['action' => 'add'], ['class' => 'rounded-md hover:bg-red-50 p-2']) ?>
     </div>
-{% set done = [] %}
     <div>
         <table class="w-full">
             <thead>
                 <tr class="*:p-2">
-{% for field in fields %}
+{%- for field in fields %}
+    {%- if field not in skipFields %}
                     <th><?= $this->Paginator->sort('{{ field }}') ?></th>
-{% endfor %}
+    {%- endif %}
+{%- endfor %}
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
@@ -40,28 +58,30 @@
                 <?php foreach (${{ pluralVar }} as ${{ singularVar }}): ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:p-2">
 {% for field in fields %}
-{% set isKey = false %}
-{% if associations.BelongsTo is defined %}
-{% for alias, details in associations.BelongsTo %}
-{% if field == details.foreignKey %}
-{% set isKey = true %}
+{%- if field not in skipFields %}
+    {%- set isKey = false %}
+    {%- if associations.BelongsTo is defined %}
+        {%- for alias, details in associations.BelongsTo %}
+            {%- if field == details.foreignKey %}
+                {%- set isKey = true %}
     <td class="text-left"><?= ${{ singularVar }}->hasValue('{{ details.property }}') ? $this->Html->link(${{ singularVar }}->{{ details.property }}->{{ details.displayField }}, ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ singularVar }}->{{ details.property }}->{{ details.primaryKey[0] }}], ['class' => 'hover:text-red-800']) : '' ?></td>
-{% endif %}
-{% endfor %}
+            {%- endif %}
+        {%- endfor %}
 {% endif %}
 {% if isKey is not same as(true) %}
-{% set columnData = Bake.columnData(field, schema) %}
-{% set supportsLabel = Bake.enumSupportsLabel(field, schema) %}
-{% if columnData.type starts with 'enum-' %}
+    {%- set columnData = Bake.columnData(field, schema) %}
+    {%- set supportsLabel = Bake.enumSupportsLabel(field, schema) %}
+    {%- if columnData.type starts with 'enum-' %}
                     <td class="text-center"><?= ${{ singularVar }}->{{ field }} === null ? '' : h(${{ singularVar }}->{{ field }}->{% if supportsLabel %}label(){% else %}value{% endif %}) ?></td>
-{% elseif columnData.type == 'boolean' %}
+    {%- elseif columnData.type == 'boolean' %}
                     <td class="text-right"><?= h(${{ singularVar }}->{{ field }} ? '✔' : '✖') ?></td>
-{% elseif columnData.type not in ['integer', 'float', 'decimal', 'biginteger', 'smallinteger', 'tinyinteger'] %}
-                    <td class="text-right"><?= h(${{ singularVar }}->{{ field }}) ?></td>
-{% elseif columnData.null %}
+    {%- elseif columnData.type not in ['integer', 'float', 'decimal', 'biginteger', 'smallinteger', 'tinyinteger'] %}
+                    <td class="text-left"><?= h(${{ singularVar }}->{{ field }}) ?></td>
+    {%- elseif columnData.null %}
                     <td class="text-right"><?= ${{ singularVar }}->{{ field }} === null ? '' : $this->Number->format(${{ singularVar }}->{{ field }}) ?></td>
-{% else %}
+    {%- else %}
                     <td class="text-right"><?= $this->Number->format(${{ singularVar }}->{{ field }}) ?></td>
+    {%- endif %}
 {% endif %}
 {% endif %}
 {% endfor %}
