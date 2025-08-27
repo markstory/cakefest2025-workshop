@@ -32,36 +32,32 @@
                 <?= $this->Html->link('< ', ['action' => 'index'], ['class' => 'text-xl hover:text-red-800', 'title' => __('List {{ pluralHumanName }}')]) ?>
                 <h3 class="font-bold text-xl"><?= h(${{ singularVar }}->{{ displayField }}) ?></h3>
             </div>
-            <drop-down>
-                <button
-                    aria-haspopup="true"
-                    aria-controls="{{ singularVar }}-view-action-menu"
-                    type="button"
-                >
-                    Actions
-                </button>
-                <drop-down-menu id="{{ singularVar }}-view-action-menu" role="menu">
-                    <?= $this->Html->link(
+            <?= $this->element('components/drop-down', [
+                'id' => '{{ singularVar }}-view-action-menu',
+                'label' => __('Actions'),
+                'content' => function () use (${{ singularVar }}) {
+                    echo $this->Html->link(
                         __('Edit {{ singularHumanName }}'),
                         ['action' => 'edit', {{ pK|raw }}],
-                        ['class' => 'hover:text-red-800', 'role' => 'menuitem']
-                    ) ?>
-                    <?= $this->Form->postLink(
+                        ['class' => 'p-2 hover:text-red-800', 'role' => 'menuitem']
+                    );
+                    echo $this->Form->postLink(
                         __('Delete {{ singularHumanName }}'),
                         ['action' => 'delete', {{ pK|raw }}],
                         [
                             'confirm' => __('Are you sure you want to delete # {0}?', {{ pK|raw }}),
-                            'class' => 'hover:text-red-800',
+                            'class' => 'p-2 hover:text-red-800',
                             'role' => 'menuitem',
                         ]
-                    ) ?>
-                    <?= $this->Html->link(
+                    );
+                    echo $this->Html->link(
                         __('New {{ singularHumanName }}'),
                         ['action' => 'add'],
-                        ['class' => 'hover:text-red-800', 'role' => 'menuitem']
-                    ) ?>
-                </drop-down-menu>
-            </drop-down>
+                        ['class' => 'p-2 hover:text-red-800', 'role' => 'menuitem']
+                    );
+                }
+            ]); ?>
+
         </div>
         <table class="w-full">
 {% if groupedFields['string'] %}
