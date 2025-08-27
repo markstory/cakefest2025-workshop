@@ -1,4 +1,11 @@
-
+/*
+* Using custom CSS in a tailwind project is gross.
+*
+* However, this is a prototype, and I was able to extract this
+* from another project quickly. There is little reason as to why
+* all of this styling *couldn't* be done with tailwind, I just didn't
+* make time to do so yet.
+*/
 drop-down {
   position: relative;
 
