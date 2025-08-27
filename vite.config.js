@@ -10,6 +10,12 @@ export default defineConfig({
         tailwindcss(),
     ],
     build: {
+        lib: {
+            entry: ['./resources/js/app.ts'],
+            name: 'app',
+            formats: ['es'],
+            cssFileName: 'app',
+        },
         emptyOutDir: true,
         outDir: path.resolve(projectRootDir, './webroot/build/'),
 
@@ -19,9 +25,10 @@ export default defineConfig({
 
         rollupOptions: {
           // Use a custom non-html entry point
-          input: path.resolve(projectRootDir, './resources/js/app.ts'),
+          // input: path.resolve(projectRootDir, './resources/js/app.ts'),
           onwarn: (entry, next) => {
-            if(entry.loc?.file && /htmx\.esm\.js$/.test(entry.loc.file) && /Use of eval in/.test(entry.message)) {
+            // Ignore htmx eval warnings.
+            if (entry.loc?.file && /htmx\.esm\.js$/.test(entry.loc.file) && /Use of eval in/.test(entry.message)) {
                 return;
             }
             return next(entry);

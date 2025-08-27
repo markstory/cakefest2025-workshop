@@ -10,4 +10,4 @@ import htmx from 'htmx.org';
 window.htmx = htmx;
 
 // Webcomponents
-import 'app/webcomponents/drop-down.ts';
+import 'app/components/drop-down.ts';

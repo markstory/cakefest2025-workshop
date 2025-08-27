@@ -26,8 +26,8 @@ $cakeDescription = 'CakePHP: the rapid development php framework';
         <?= $this->fetch('title') ?>
     </title>
     <?= $this->Html->meta('icon') ?>
-
-    <?= $this->Html->css(['cake']) ?>
+    <?= $this->ViteAsset->css('style.css') ?>
+    <?= $this->ViteAsset->script('resources/js/app.ts') ?>
 
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
