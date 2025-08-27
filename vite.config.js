@@ -10,8 +10,8 @@ export default defineConfig({
         tailwindcss(),
     ],
     build: {
-        emptyOutDir: false,
-        outDir: './webroot/',
+        emptyOutDir: true,
+        outDir: path.resolve(projectRootDir, './webroot/build/'),
 
         // make a manifest and source maps.
         manifest: true,
@@ -20,6 +20,12 @@ export default defineConfig({
         rollupOptions: {
           // Use a custom non-html entry point
           input: path.resolve(projectRootDir, './resources/js/app.ts'),
+          onwarn: (entry, next) => {
+            if(entry.loc?.file && /htmx\.esm\.js$/.test(entry.loc.file) && /Use of eval in/.test(entry.message)) {
+                return;
+            }
+            return next(entry);
+          },
         },
     },
     resolve: {
