@@ -19,10 +19,12 @@
  * @var \{{ entityClass }} ${{ singularVar }}
  */
 ?>
+{% set AppBake = _view.loadHelper('AppBake') %}
 {% set associations = {'BelongsTo': [], 'HasOne': [], 'HasMany': [], 'BelongsToMany': []}|merge(associations) %}
-{% set fieldsData = Bake.getViewFieldsData(fields, schema, associations) %}
+
+{% set fieldsData = AppBake.getViewFieldsData(modelObject, associations) %}
 {% set associationFields = fieldsData.associationFields %}
-{% set groupedFields = fieldsData.groupedFields %}
+
 {% set pK = '$' ~ singularVar ~ '->' ~ primaryKey[0] %}
 
 <div class="pt-5">
@@ -60,74 +62,69 @@
 
         </div>
         <table class="w-full">
-{% if groupedFields['string'] %}
-{% for field in groupedFields['string'] %}
-{% if associationFields[field] is defined %}
-{% set details = associationFields[field] %}
+{% set groupedFields = fieldsData.fields %}
+{% for field in fieldsData.fields %}
+    {%- set columnData = Bake.columnData(field, schema) %}
+    {%- set isAssociationField = (associationFields[field] is defined) %}
+    {%- if isAssociationField %}
+        {%- set details = associationFields[field] %}
             <tr class="*:pb-2">
                 <th class="text-left"><?= __('{{ details.property|humanize }}') ?></th>
                 <td><?= ${{ singularVar }}->hasValue('{{ details.property }}') ? $this->Html->link(${{ singularVar }}->{{ details.property }}->{{ details.displayField }}, ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ singularVar }}->{{ details.property }}->{{ details.primaryKey[0] }}], ['class' => 'hover:text-red-800']) : '' ?></td>
             </tr>
-{% else %}
+    {%- endif %}
+    {%- if associations.HasOne %}
+        {%- for alias, details in associations.HasOne %}
+                <tr class="*:pb-2">
+                    <th class="text-left"><?= __('{{ alias|underscore|singularize|humanize }}') ?></th>
+                    <td><?= ${{ singularVar }}->hasValue('{{ details.property }}') ? $this->Html->link(${{ singularVar }}->{{ details.property }}->{{ details.displayField }}, ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ singularVar }}->{{ details.property }}->{{ details.primaryKey[0] }}], ['class' => 'hover:text-red-800']) : '' ?></td>
+                </tr>
+        {%- endfor %}
+    {%- endif %}
+
+    {%- if columnData['type'] in ['string', 'char', 'uuid', 'inet', 'cidr', 'macaddr'] and not isAssociationField %}
             <tr class="*:pb-2">
                 <th class="text-left"><?= __('{{ field|humanize }}') ?></th>
                 <td><?= h(${{ singularVar }}->{{ field }}) ?></td>
             </tr>
-{% endif %}
-{% endfor %}
-{% endif %}
-{% if associations.HasOne %}
-{% for alias, details in associations.HasOne %}
-            <tr class="*:pb-2">
-                <th class="text-left"><?= __('{{ alias|underscore|singularize|humanize }}') ?></th>
-                <td><?= ${{ singularVar }}->hasValue('{{ details.property }}') ? $this->Html->link(${{ singularVar }}->{{ details.property }}->{{ details.displayField }}, ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ singularVar }}->{{ details.property }}->{{ details.primaryKey[0] }}], ['class' => 'hover:text-red-800']) : '' ?></td>
-            </tr>
-{% endfor %}
-{% endif %}
-{% if groupedFields.number %}
-{% for field in groupedFields.number %}
+    {%- endif %}
+    {%- if columnData['type'] in ['decimal', 'biginteger', 'integer', 'float', 'smallinteger', 'tinyinteger'] and not isAssociationField %}
             <tr class="*:pb-2">
                 <th class="text-left"><?= __('{{ field|humanize }}') ?></th>
-{% set columnData = Bake.columnData(field, schema) %}
-{% if columnData.null %}
+        {%- if columnData.null %}
                 <td><?= ${{ singularVar }}->{{ field }} === null ? '' : $this->Number->format(${{ singularVar }}->{{ field }}) ?></td>
-{% else %}
+        {%- else %}
                 <td><?= $this->Number->format(${{ singularVar }}->{{ field }}) ?></td>
-{% endif %}
+        {%- endif %}
             </tr>
-{% endfor %}
-{% endif %}
-{% if groupedFields.enum %}
-{% for field in groupedFields.enum %}
+    {%- endif %}
+    {%- if columnData['type'] starts with 'enum' %}
             <tr>
                 <th class="text-left pb-2"><?= __('{{ field|humanize }}') ?></th>
-{% set columnData = Bake.columnData(field, schema) %}
-{% set supportsLabel = Bake.enumSupportsLabel(field, schema) %}
-{% if columnData.null %}
+        {%- set supportsLabel = Bake.enumSupportsLabel(field, schema) %}
+        {%- if columnData.null %}
                 <td><?= ${{ singularVar }}->{{ field }} === null ? '' : h(${{ singularVar }}->{{ field }}->{% if supportsLabel %}label(){% else %}value{% endif %}) ?></td>
-{% else %}
+        {%- else %}
                 <td><?= h(${{ singularVar }}->{{ field }}->{% if supportsLabel %}label(){% else %}value{% endif %}) ?></td>
-{% endif %}
+        {%- endif %}
             </tr>
-{% endfor %}
-{% endif %}
-{% if groupedFields.date %}
-{% for field in groupedFields.date %}
+    {%- endif %}
+    {%- set dateTypes = ['date', 'time', 'datetime', 'datetimefractional', 'timestamp', 'timestampfractional', 'timestamptimezone', 'year'] %}
+    {%- if columnData['type'] in dateTypes %}
             <tr>
                 <th class="text-left pb-2"><?= __('{{ field|humanize }}') ?></th>
                 <td><?= h(${{ singularVar }}->{{ field }}) ?></td>
             </tr>
-{% endfor %}
-{% endif %}
-{% if groupedFields.boolean %}
-{% for field in groupedFields.boolean %}
+    {%- endif %}
+    {%- if columnData['type'] == 'boolean' %}
             <tr>
                 <th class="text-left pb-2"><?= __('{{ field|humanize }}') ?></th>
                 <td><?= ${{ singularVar }}->{{ field }} ? '✔' : '✖'; ?></td>
             </tr>
+    {%- endif %}
 {% endfor %}
-{% endif %}
         </table>
+
 {% if groupedFields.text %}
 {% for field in groupedFields.text %}
         <div class="text pb-2">

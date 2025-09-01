@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
-use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
 use Cake\Validation\Validator;
@@ -15,7 +14,6 @@ use Cake\Validation\Validator;
  * @property \App\Model\Table\IssueActivitiesTable&\Cake\ORM\Association\HasMany $IssueActivities
  * @property \App\Model\Table\IssueCommentsTable&\Cake\ORM\Association\HasMany $IssueComments
  * @property \App\Model\Table\LabelsTable&\Cake\ORM\Association\BelongsToMany $Labels
- *
  * @method \App\Model\Entity\Issue newEmptyEntity()
  * @method \App\Model\Entity\Issue newEntity(array $data, array $options = [])
  * @method array<\App\Model\Entity\Issue> newEntities(array $data, array $options = [])
@@ -29,7 +27,6 @@ use Cake\Validation\Validator;
  * @method iterable<\App\Model\Entity\Issue>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Issue> saveManyOrFail(iterable $entities, array $options = [])
  * @method iterable<\App\Model\Entity\Issue>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Issue>|false deleteMany(iterable $entities, array $options = [])
  * @method iterable<\App\Model\Entity\Issue>|\Cake\Datasource\ResultSetInterface<\App\Model\Entity\Issue> deleteManyOrFail(iterable $entities, array $options = [])
- *
  * @mixin \Cake\ORM\Behavior\TimestampBehavior
  */
 class IssuesTable extends Table
@@ -112,5 +109,23 @@ class IssuesTable extends Table
         $rules->add($rules->existsIn(['project_id'], 'Projects'), ['errorField' => 'project_id']);
 
         return $rules;
+    }
+
+    /**
+     * Returns the configuration for this table.
+     *
+     * @param string $template The view name being generated.
+     * @param string $key The config key to get.
+     * @return mixed
+     */
+    public static function bakeConfig(string $template, string $key): mixed
+    {
+        if ($template === 'view') {
+            if ($key === 'fields') {
+                return ['project_id', 'assigned_user_id', 'title', 'description', 'created', 'modified', 'issue_activities', 'issue_comments', 'labels'];
+            }
+        }
+
+        return null;
     }
 }
