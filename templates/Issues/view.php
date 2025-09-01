@@ -45,17 +45,24 @@
             <tr class="*:pb-2">
                 <th class="text-left"><?= __('Project') ?></th>
                 <td><?= $issue->hasValue('project') ? $this->Html->link($issue->project->name, ['controller' => 'Projects', 'action' => 'view', $issue->project->id], ['class' => 'hover:text-red-800']) : '' ?></td>
-            </tr>            <tr class="*:pb-2">
-                <th class="text-left"><?= __('Assigned User Id') ?></th>                <td><?= $issue->assigned_user_id === null ? '' : $this->Number->format($issue->assigned_user_id) ?></td>            </tr>            <tr class="*:pb-2">
+            </tr>
+            <tr class="*:pb-2">
+                <th class="text-left"><?= __('Assigned User Id') ?></th>
+                <td><?= $issue->assigned_user_id === null ? '' : $this->Number->format($issue->assigned_user_id) ?></td>
+            </tr>
+            <tr class="*:pb-2">
                 <th class="text-left"><?= __('Title') ?></th>
                 <td><?= h($issue->title) ?></td>
-            </tr>            <tr>
+            </tr>
+            <tr>
                 <th class="text-left pb-2"><?= __('Created') ?></th>
                 <td><?= h($issue->created) ?></td>
-            </tr>            <tr>
+            </tr>
+            <tr>
                 <th class="text-left pb-2"><?= __('Modified') ?></th>
                 <td><?= h($issue->modified) ?></td>
-            </tr>        </table>
+            </tr>
+        </table>
 
         <div class="mt-5">
             <h4 class="text-xl mb-2"><?= __('Related Labels') ?></h4>
