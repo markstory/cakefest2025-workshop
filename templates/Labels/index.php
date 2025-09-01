@@ -4,34 +4,21 @@
  * @var iterable<\App\Model\Entity\Label> $labels
  */
 ?>
-<div class="labels index content">
-    <div class="py-5 flex justify-between items-center">
+<div>
+    <div class="py-3 pb-5 flex justify-between items-center">
         <h3 class="text-xl"><?= __('Labels') ?></h3>
         <?= $this->Html->link( __('New Label'), ['action' => 'add'], ['class' => 'rounded-md hover:bg-red-50 p-2']) ?>
     </div>
     <div>
         <table class="w-full">
             <thead>
-                <tr class="*:p-2">
-                    <th><?= $this->Paginator->sort('id') ?></th>
-                    <th><?= $this->Paginator->sort('organization_id') ?></th>
-                    <th><?= $this->Paginator->sort('slug') ?></th>
-                    <th><?= $this->Paginator->sort('color') ?></th>
-                    <th><?= $this->Paginator->sort('created') ?></th>
-                    <th><?= $this->Paginator->sort('modified') ?></th>
-                    <th class="actions"><?= __('Actions') ?></th>
+                <tr class="*:p-2">                    <th><?= $this->Paginator->sort('organization_id') ?></th>                    <th><?= $this->Paginator->sort('color') ?></th>                    <th><?= $this->Paginator->sort('created') ?></th>                    <th><?= $this->Paginator->sort('modified') ?></th>                    <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
             <tbody>
                 <?php foreach ($labels as $label): ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:p-2">
-                    <td class="text-right"><?= $this->Number->format($label->id) ?></td>
-    <td class="text-left"><?= $label->hasValue('organization') ? $this->Html->link($label->organization->name, ['controller' => 'Organizations', 'action' => 'view', $label->organization->id], ['class' => 'hover:text-red-800']) : '' ?></td>
-                    <td class="text-right"><?= h($label->slug) ?></td>
-                    <td class="text-right"><?= h($label->color) ?></td>
-                    <td class="text-right"><?= h($label->created) ?></td>
-                    <td class="text-right"><?= h($label->modified) ?></td>
-                    <td class="flex justify-center items-center gap-2">
+    <td class="text-left"><?= $label->hasValue('organization') ? $this->Html->link($label->organization->name, ['controller' => 'Organizations', 'action' => 'view', $label->organization->id], ['class' => 'hover:text-red-800']) : '' ?></td>                    <td class="text-left"><?= h($label->color) ?></td>                    <td class="text-left"><?= h($label->created) ?></td>                    <td class="text-left"><?= h($label->modified) ?></td>                    <td class="flex justify-center items-center gap-2">
                         <?= $this->Html->link(__('View'), ['action' => 'view', $label->id], ['class' => 'hover:text-red-800']) ?>
                         <?= $this->Html->link(__('Edit'), ['action' => 'edit', $label->id], ['class' => 'hover:text-red-800']) ?>
                         <?= $this->Form->postLink(

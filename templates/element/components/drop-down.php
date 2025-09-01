@@ -8,6 +8,7 @@ declare(strict_types=1);
 ?>
 <drop-down>
     <button
+        class="rounded-sm p-2 hover:bg-gray-100 hover:cursor-pointer"
         aria-haspopup="true"
         aria-controls="<?= h($id) ?>"
         type="button"

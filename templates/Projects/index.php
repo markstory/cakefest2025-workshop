@@ -4,34 +4,21 @@
  * @var iterable<\App\Model\Entity\Project> $projects
  */
 ?>
-<div class="projects index content">
-    <div class="py-5 flex justify-between items-center">
+<div>
+    <div class="py-3 pb-5 flex justify-between items-center">
         <h3 class="text-xl"><?= __('Projects') ?></h3>
         <?= $this->Html->link( __('New Project'), ['action' => 'add'], ['class' => 'rounded-md hover:bg-red-50 p-2']) ?>
     </div>
     <div>
         <table class="w-full">
             <thead>
-                <tr class="*:p-2">
-                    <th><?= $this->Paginator->sort('id') ?></th>
-                    <th><?= $this->Paginator->sort('organization_id') ?></th>
-                    <th><?= $this->Paginator->sort('slug') ?></th>
-                    <th><?= $this->Paginator->sort('name') ?></th>
-                    <th><?= $this->Paginator->sort('created') ?></th>
-                    <th><?= $this->Paginator->sort('modified') ?></th>
-                    <th class="actions"><?= __('Actions') ?></th>
+                <tr class="*:p-2">                    <th><?= $this->Paginator->sort('organization_id') ?></th>                    <th><?= $this->Paginator->sort('name') ?></th>                    <th><?= $this->Paginator->sort('created') ?></th>                    <th><?= $this->Paginator->sort('modified') ?></th>                    <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
             <tbody>
                 <?php foreach ($projects as $project): ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:p-2">
-                    <td class="text-right"><?= $this->Number->format($project->id) ?></td>
-    <td class="text-left"><?= $project->hasValue('organization') ? $this->Html->link($project->organization->name, ['controller' => 'Organizations', 'action' => 'view', $project->organization->id], ['class' => 'hover:text-red-800']) : '' ?></td>
-                    <td class="text-right"><?= h($project->slug) ?></td>
-                    <td class="text-right"><?= h($project->name) ?></td>
-                    <td class="text-right"><?= h($project->created) ?></td>
-                    <td class="text-right"><?= h($project->modified) ?></td>
-                    <td class="flex justify-center items-center gap-2">
+    <td class="text-left"><?= $project->hasValue('organization') ? $this->Html->link($project->organization->name, ['controller' => 'Organizations', 'action' => 'view', $project->organization->id], ['class' => 'hover:text-red-800']) : '' ?></td>                    <td class="text-left"><?= h($project->name) ?></td>                    <td class="text-left"><?= h($project->created) ?></td>                    <td class="text-left"><?= h($project->modified) ?></td>                    <td class="flex justify-center items-center gap-2">
                         <?= $this->Html->link(__('View'), ['action' => 'view', $project->id], ['class' => 'hover:text-red-800']) ?>
                         <?= $this->Html->link(__('Edit'), ['action' => 'edit', $project->id], ['class' => 'hover:text-red-800']) ?>
                         <?= $this->Form->postLink(
