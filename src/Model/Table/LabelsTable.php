@@ -96,4 +96,21 @@ class LabelsTable extends Table
 
         return $rules;
     }
+    /**
+     * Returns the configuration for this table.
+     *
+     * @param string $template The view name being generated.
+     * @param string $key The config key to get.
+     * @return mixed
+     */
+    public static function bakeConfig(string $template, string $key): mixed
+    {
+        if ($template === 'view') {
+            if ($key === 'fields') {
+                return ['slug', 'color', 'created', 'modified', 'organization'];
+            }
+        }
+
+        return null;
+    }
 }
