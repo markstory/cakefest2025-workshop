@@ -21,9 +21,7 @@
 ?>
 {% set AppBake = _view.loadHelper('AppBake') %}
 {% set associations = {'BelongsTo': [], 'HasOne': [], 'HasMany': [], 'BelongsToMany': []}|merge(associations) %}
-
-{% set fieldsData = AppBake.getViewFieldsData(modelObject, associations) %}
-{% set associationFields = fieldsData.associationFields %}
+{% set viewData = AppBake.getViewFieldsData(modelObject, associations) %}
 
 {% set pK = '$' ~ singularVar ~ '->' ~ primaryKey[0] %}
 
@@ -62,8 +60,9 @@
 
         </div>
         <table class="w-full">
-{% set groupedFields = fieldsData.fields %}
-{% for field in fieldsData.fields %}
+{% set associationFields = viewData.associationFields %}
+{% set groupedFields = viewData.fields %}
+{% for field in viewData.fields %}
     {%~ set columnData = Bake.columnData(field, schema) %}
     {%~ set isAssociationField = (associationFields[field] is defined) %}
     {%~ if isAssociationField %}
@@ -125,53 +124,47 @@
         </table>
 
 {% if groupedFields.text %}
-{% for field in groupedFields.text %}
+    {%~ for field in groupedFields.text %}
         <div class="text pb-2">
             <strong><?= __('{{ field|humanize }}') ?></strong>
             <blockquote>
                 <?= $this->Text->autoParagraph(h(${{ singularVar }}->{{ field }})); ?>
             </blockquote>
         </div>
-{% endfor %}
+    {%~ endfor %}
 {% endif %}
 {% set relations = associations.BelongsToMany|merge(associations.HasMany) %}
+{% set displayAssociations = viewData.displayAssociations %}
 {% for alias, details in relations %}
-{% set otherSingularVar = alias|singularize|variable %}
-{% set otherPluralHumanName = details.controller|underscore|humanize %}
+    {%~ if displayAssociations is not defined or alias in displayAssociations %}
+        {%~ set otherSingularVar = alias|singularize|variable %}
+        {%~ set otherPluralHumanName = details.controller|underscore|humanize %}
         <div class="mt-5">
-            <h4 class="text-xl mb-2"><?= __('Related {{ otherPluralHumanName }}') ?></h4>
+            <h4 class="text-xl mb-2"><?= __('{{ otherPluralHumanName }}') ?></h4>
             <?php if (!empty(${{ singularVar }}->{{ details.property }})) : ?>
                 <table class="w-full">
                     <tr>
-{% for field in details.fields %}
+        {%~ for field in details.fields %}
                         <th class="text-left pb-2"><?= __('{{ field|humanize }}') ?></th>
-{% endfor %}
+        {%~ endfor %}
                         <th class="actions"><?= __('Actions') ?></th>
                     </tr>
                     <?php foreach (${{ singularVar }}->{{ details.property }} as ${{ otherSingularVar }}) : ?>
                     <tr class="odd:bg-white even:bg-gray-50 *:py-2 *:px-1">
-{% for field in details.fields %}
+        {%~ for field in details.fields %}
                         <td ><?= h(${{ otherSingularVar }}->{{ field }}) ?></td>
-{% endfor %}
-{% set otherPk = '$' ~ otherSingularVar ~ '->' ~ details.primaryKey[0] %}
-                        <td class="actions">
+        {%~ endfor %}
+        {%~ set otherPk = '$' ~ otherSingularVar ~ '->' ~ details.primaryKey[0] %}
+                        <td class="text-right">
                             <?= $this->Html->link(__('View'), ['controller' => '{{ details.controller }}', 'action' => 'view', {{ otherPk|raw }}], ['class' => 'hover:text-red-800']) ?>
                             <?= $this->Html->link(__('Edit'), ['controller' => '{{ details.controller }}', 'action' => 'edit', {{ otherPk|raw }}], ['class' => 'hover:text-red-800']) ?>
-                            <?= $this->Form->postLink(
-                                __('Delete'),
-                                ['controller' => '{{ details.controller }}', 'action' => 'delete', {{ otherPk|raw }}],
-                                [
-                                    'method' => 'delete',
-                                    'confirm' => __('Are you sure you want to delete # {0}?', {{ otherPk|raw }}),
-                                    'class' => 'hover:text-red-800',
-                                ]
-                            ) ?>
                         </td>
                     </tr>
                     <?php endforeach; ?>
                 </table>
             <?php endif; ?>
         </div>
+    {%~ endif %}
 {% endfor %}
     </div>
 </div>

@@ -122,7 +122,27 @@ class IssuesTable extends Table
     {
         if ($template === 'view') {
             if ($key === 'fields') {
-                return ['project_id', 'assigned_user_id', 'title', 'description', 'created', 'modified', 'issue_activities', 'issue_comments', 'labels'];
+                return [
+                    'project_id',
+                    'assigned_user_id',
+                    'title',
+                    'description',
+                    'created',
+                    'modified',
+                    'issue_activities',
+                    'issue_comments',
+                    'labels',
+                ];
+            }
+            if ($key === 'displayAssociations') {
+                // Associations names to be displayed in 'related' tables.
+                return [
+                    'Labels',
+                ];
+            }
+            // TODO finish this off?
+            if ($key === 'footerElement') {
+                return 'issues/view/footer';
             }
         }
 
