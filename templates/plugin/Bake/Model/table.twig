@@ -179,8 +179,8 @@ class {{ name }}Table extends Table{{ fileBuilder.classBuilder.implements ? ' im
             if ($key === 'fields') {
                 return {{ Bake.exportArray(fields) }};
             }
-
         }
+
         return null;
     }
 {% set userFunctions = fileBuilder.classBuilder.userFunctions(generatedFunctions) %}
