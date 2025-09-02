@@ -68,23 +68,21 @@
             <?php if (!empty($issue->labels)) : ?>
                 <table class="w-full">
                     <tr>
-                        <th class="text-left pb-2"><?= __('Id') ?></th>
-                        <th class="text-left pb-2"><?= __('Organization Id') ?></th>
                         <th class="text-left pb-2"><?= __('Slug') ?></th>
                         <th class="text-left pb-2"><?= __('Color') ?></th>
                         <th class="text-left pb-2"><?= __('Created') ?></th>
                         <th class="text-left pb-2"><?= __('Modified') ?></th>
+                        <th class="text-left pb-2"><?= __('Organization') ?></th>
                         <th class="actions"><?= __('Actions') ?></th>
                     </tr>
                     <?php foreach ($issue->labels as $label) : ?>
                     <tr class="odd:bg-white even:bg-gray-50 *:py-2 *:px-1">
-                        <td ><?= h($label->id) ?></td>
-                        <td ><?= h($label->organization_id) ?></td>
                         <td ><?= h($label->slug) ?></td>
                         <td ><?= h($label->color) ?></td>
                         <td ><?= h($label->created) ?></td>
                         <td ><?= h($label->modified) ?></td>
-                        <td class="actions">
+                        <td ><?= h($label->organization) ?></td>
+                        <td class="text-right">
                             <?= $this->Html->link(__('View'), ['controller' => 'Labels', 'action' => 'view', $label->id], ['class' => 'hover:text-red-800']) ?>
                             <?= $this->Html->link(__('Edit'), ['controller' => 'Labels', 'action' => 'edit', $label->id], ['class' => 'hover:text-red-800']) ?>
                         </td>

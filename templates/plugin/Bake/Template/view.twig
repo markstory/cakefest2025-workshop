@@ -133,7 +133,7 @@
         </div>
     {%~ endfor %}
 {% endif %}
-{% set relations = associations.BelongsToMany|merge(associations.HasMany) %}
+{% set relations = viewData.associations.BelongsToMany|merge(associations.HasMany) %}
 {% set displayAssociations = viewData.displayAssociations %}
 {% for alias, details in relations %}
     {%~ if displayAssociations is not defined or alias in displayAssociations %}

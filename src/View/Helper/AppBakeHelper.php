@@ -38,7 +38,16 @@ class AppBakeHelper extends Helper
                 return $fields + $value;
             }, []);
 
-        // TODO mutate associations and subset the fields for each association using the bakeConfig hook.
+        $associationCollection = $table->associations();
+        foreach ($associations as $type => $details) {
+            foreach ($details as $alias => $info) {
+                $assoc = $associationCollection->get($alias);
+                $target = $assoc->getTarget();
+                if (method_exists($target, 'bakeConfig')) {
+                    $associations[$type][$alias]['fields'] = $assoc->getTarget()->bakeConfig('view', 'fields');
+                }
+            }
+        }
 
         return [
             'fields' => $fields,
