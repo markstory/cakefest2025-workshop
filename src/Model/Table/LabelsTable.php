@@ -103,7 +103,7 @@ class LabelsTable extends Table
      * @param string $key The config key to get.
      * @return mixed
      */
-    public static function bakeConfig(string $template, string $key): mixed
+    public function bakeConfig(string $template, string $key): mixed
     {
         if ($template === 'view') {
             if ($key === 'fields') {
