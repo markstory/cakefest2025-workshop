@@ -14,45 +14,53 @@
  */
 #}
 {% set fields = Bake.filterFields(fields, schema, modelObject) %}
-<div class="grid grid-cols-3 gap-2 pt-5">
-    <aside class="col-span-1 flex flex-col gap-2">
-        <h4 class="text-xl pb-2"><?= __('Actions') ?></h4>
+<div class="flex justify-between">
+    <div class="flex gap-2 mb-3">
+        <?= $this->Html->link('< ', ['action' => 'index'], ['class' => 'text-xl hover:text-red-800', 'title' => __('List {{ pluralHumanName }}')]) ?>
+        <h3 class="font-bold text-xl"><?= __('{{ action|humanize }} {{ singularHumanName }}') ?></h3>
+    </div>
 {% if 'add' not in action %}
-        <?= $this->Form->postLink(
-            __('Delete'),
-            ['action' => 'delete', ${{ singularVar }}->{{ primaryKey[0] }}],
-            ['confirm' => __('Are you sure you want to delete # {0}?', ${{ singularVar }}->{{ primaryKey[0] }})]
-        ) ?>
+    <?= $this->element('components/drop-down', [
+        'id' => '{{ singularVar }}-view-action-menu',
+        'label' => __('Actions'),
+        'content' => function () use (${{ singularVar }}): void {
+            echo $this->Form->postLink(
+                __('Delete'),
+                ['action' => 'delete', ${{ singularVar }}->{{ primaryKey[0] }}],
+                [
+                    'confirm' => __('Are you sure you want to delete # {0}?', ${{ singularVar }}->{{ primaryKey[0] }}),
 {% endif %}
-        <?= $this->Html->link(__('List {{ pluralHumanName }}'), ['action' => 'index']) ?>
-        {{- "\n" }}
-{%- set done = [] %}
-    </aside>
-    <div class="col-span-2">
-        <div class="w-full">
-            <?= $this->Form->create(${{ singularVar }}) ?>
-            <fieldset>
-                <legend class="font-bold text-lg"><?= __('{{ action|humanize }} {{ singularHumanName }}') ?></legend>
-                <?php
+                    'class' => 'p-2 hover:text-red-800', 'role' => 'menuitem',
+                ]
+            );
+        },
+    ]); ?>
+{% endif %}
+</div>
+
+<div class="w-full">
+    <?= $this->Form->create(${{ singularVar }}) ?>
+    <fieldset>
+        <?php
 {% for field in fields %}
 {%- if field not in primaryKey %}
     {%- if keyFields[field] is defined %}
         {%- set fieldData = Bake.columnData(field, schema) %}
         {%- if fieldData.null %}
-                    echo $this->Form->control('{{ field }}', ['options' => ${{ keyFields[field] }}, 'empty' => true]);
+            echo $this->Form->control('{{ field }}', ['options' => ${{ keyFields[field] }}, 'empty' => true]);
                     {{- "\n" }}
         {%- else %}
-                    echo $this->Form->control('{{ field }}', ['options' => ${{ keyFields[field] }}]);
+            echo $this->Form->control('{{ field }}', ['options' => ${{ keyFields[field] }}]);
                     {{- "\n" }}
         {%- endif %}
     {%- elseif field not in ['created', 'modified', 'updated'] %}
         {%- set fieldData = Bake.columnData(field, schema) %}
         {%- if fieldData.type in ['date', 'datetime', 'time'] and fieldData.null %}
-                    echo $this->Form->control('{{ field }}', ['empty' => true]);
-                    {{- "\n" }}
+            echo $this->Form->control('{{ field }}', ['empty' => true]);
+            {{- "\n" }}
         {%- else %}
-                    echo $this->Form->control('{{ field }}');
-                    {{- "\n" }}
+            echo $this->Form->control('{{ field }}');
+            {{- "\n" }}
         {%- endif %}
     {%- endif %}
 {%- endif %}
@@ -60,14 +68,12 @@
 
 {%- if associations.BelongsToMany is defined %}
 {%- for assocName, assocData in associations.BelongsToMany %}
-                    echo $this->Form->control('{{ assocData.property }}._ids', ['options' => ${{ assocData.variable }}]);
-                    {{- "\n" }}
+            echo $this->Form->control('{{ assocData.property }}._ids', ['options' => ${{ assocData.variable }}]);
+        {{- "\n" }}
 {%- endfor %}
 {% endif %}
-                ?>
-            </fieldset>
-            <?= $this->Form->button(__('Submit')) ?>
-            <?= $this->Form->end() ?>
-        </div>
-    </div>
+        ?>
+    </fieldset>
+    <?= $this->Form->button(__('Submit')) ?>
+    <?= $this->Form->end() ?>
 </div>

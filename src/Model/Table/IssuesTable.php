@@ -145,6 +145,16 @@ class IssuesTable extends Table
                 return 'issues/view/footer';
             }
         }
+        if ($template === 'index') {
+            if ($key === 'fields') {
+                return [
+                    'title',
+                    'project_id',
+                    'created',
+                    'modified',
+                ];
+            }
+        }
 
         return null;
     }
