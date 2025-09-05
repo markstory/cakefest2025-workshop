@@ -34,7 +34,7 @@ $cakeDescription = 'CakePHP: the rapid development php framework';
     <?= $this->fetch('script') ?>
 </head>
 <body>
-<div class="flex gap-2 h-full">
+<div class="flex h-full">
     <nav class="basis-1/5 bg-amber-50 border-r border-red-600 p-3">
         <div class="flex flex-col justify-between">
             <div class="top-nav-title">
@@ -47,11 +47,9 @@ $cakeDescription = 'CakePHP: the rapid development php framework';
             </div>
         </div>
     </nav>
-    <main class="basis-4/5 grow max-w-4xl mx-auto">
-        <div class="container">
-            <?= $this->Flash->render() ?>
-            <?= $this->fetch('content') ?>
-        </div>
+    <main class="basis-4/5 grow max-w-4xl mx-auto p-4">
+        <?= $this->Flash->render() ?>
+        <?= $this->fetch('content') ?>
     </main>
 </body>
 </html>
