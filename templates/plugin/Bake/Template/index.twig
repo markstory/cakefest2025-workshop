@@ -19,23 +19,9 @@
  * @var iterable<\{{ entityClass }}> ${{ pluralVar }}
  */
 ?>
+{% set AppBake = _view.loadHelper('AppBake') %}
 {% set done = [] %}
-{#
-TODO replace this with a hook system on `modelObject` that allows a custom list of fields to be returned
-
-interface BakeAwareModelInterface
-{
-    /**
-     * Get a list of fields for a specific template.
-     */
-    public function getFields(string $templateName): array;
-}
-
-If a model doesn't implement this interface, then fallback to the current logic.
-This method also needs to know which template is being rendered I think.
-
-#}
-{% set fields = Bake.filterFields(fields, schema, modelObject, indexColumns, ['binary', 'text']) %}
+{% set fields = AppBake.templateIndexData(modelObject, indexColumns, ['binary', 'text']) %}
 {% set skipFields = ['id', 'slug'] %}
     <div class="py-3 pb-5 flex justify-between items-center">
         <h3 class="font-bold text-xl"><?= __('{{ pluralHumanName }}') ?></h3>

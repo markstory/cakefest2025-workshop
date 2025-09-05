@@ -21,7 +21,7 @@
 ?>
 {% set AppBake = _view.loadHelper('AppBake') %}
 {% set associations = {'BelongsTo': [], 'HasOne': [], 'HasMany': [], 'BelongsToMany': []}|merge(associations) %}
-{% set viewData = AppBake.getViewFieldsData(modelObject, associations) %}
+{% set viewData = AppBake.templateViewData(modelObject, associations) %}
 {% set pK = '$' ~ singularVar ~ '->' ~ primaryKey[0] %}
 
 <div class="w-full">
