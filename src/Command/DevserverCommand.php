@@ -72,7 +72,7 @@ class DevserverCommand extends Command
         // Input is a 'server'.
         // Servers have a name, command to run, and environment vars.
         $io->verbose('Starting bin/cake/server');
-        $cakeCommand = ['bin/cake', 'server'];
+        $cakeCommand = ['bin/cake', 'server', '--frankenphp'];
         $npmCommand = ['npm', 'run', 'dev'];
 
         $cakeProcess = new Process($cakeCommand, $cwd, ['CAKE_DEVSERVER' => '1', 'PATH' => getenv('PATH')]);
