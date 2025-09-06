@@ -30,7 +30,7 @@ $backUrl = $this->request->referer() ?: '/'
     ]) ?>
     <?= $this->Form->button('Ok', [
         'type' => 'submit',
-        'class' => 'rounded-sm bg-red-200 p-2 hover:bg-red-600',
+        'class' => 'rounded-sm bg-red-300 p-2 hover:bg-red-400 cursor-pointer',
         'data-testid' => 'confirm-proceed',
     ]) ?>
 </div>
