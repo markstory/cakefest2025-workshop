@@ -16,20 +16,21 @@ $this->set('dialogOptions', [
     'class' => 'confirm-dialog',
     'data-testid' => 'confirm-dialog',
 ]);
+$backUrl = $this->request->referer() ?: '/'
 ?>
 <?= $this->Form->create(null, ['url' => $target]) ?>
-<h2><?= $title ?></h2>
-<p><?= $description ?></p>
+<h2 class="text-xl pb-3"><?= $title ?></h2>
+<p class="pb-3"><?= $description ?></p>
 <div class="button-bar-right">
-    <?= $this->Html->link('Cancel', '#', [
-        'modal-close' => 'true',
+    <?= $this->Html->link('Cancel', $backUrl, [
+        // 'modal-close' => 'true',
         'class' => 'rounded-sm hover:bg-gray-100 p-2',
         'data-testid' => 'confirm-cancel',
         'tabindex' => 0,
     ]) ?>
     <?= $this->Form->button('Ok', [
         'type' => 'submit',
-        'class' => 'rounded-sm bg-red-200 p-2 hover:bg-red-300',
+        'class' => 'rounded-sm bg-red-200 p-2 hover:bg-red-600',
         'data-testid' => 'confirm-proceed',
     ]) ?>
 </div>

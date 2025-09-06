@@ -22,9 +22,9 @@ declare(strict_types=1);
     <?= $this->fetch('css') ?>
     <?= $this->fetch('script') ?>
 </head>
-<body>
+<body class="bg-gray-500">
 <!-- TODO: Use <modal-window> -->
-<div class="grid-cols-3 bg-gray-500">
+<div class="grid grid-cols-3 grid-rows-3">
     <?php // This should use Html->tag('dialog', $content) in the future ?>
     <div class="row-start-2 col-start-2 bg-white p-6 rounded-md shadow-lg"
         role="dialog"

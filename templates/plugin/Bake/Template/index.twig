@@ -57,11 +57,11 @@
             {%~ for alias, details in associations.BelongsTo %}
                 {%~ if field == details.foreignKey %}
                     {%~ set isKey = true %}
-                    <td class="text-left">
-                    <?= ${{ singularVar }}->hasValue('{{ details.property }}')
-                        ? $this->Html->link(${{ singularVar }}->{{ details.property }}->{{ details.displayField }}, ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ singularVar }}->{{ details.property }}->{{ details.primaryKey[0] }}], ['class' => 'hover:text-red-800'])
-                        : ''
-                    ?></td>
+                <td class="text-left">
+                <?= ${{ singularVar }}->hasValue('{{ details.property }}')
+                    ? $this->Html->link(${{ singularVar }}->{{ details.property }}->{{ details.displayField }}, ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ singularVar }}->{{ details.property }}->{{ details.primaryKey[0] }}], ['class' => 'hover:text-red-800'])
+                    : ''
+                ?></td>
                 {%~ endif %}
             {%~ endfor %}
         {%~ endif %}
@@ -95,15 +95,7 @@
                     <?= $this->Html->link(__('Edit'), ['action' => 'edit', {{ pk|raw }}], ['class' => 'hover:text-red-800']) ?>
 {% endif %}
 {% if 'delete' in actions %}
-                    <?= $this->Form->postLink(
-                        __('Delete'),
-                        ['action' => 'delete', {{ pk|raw }}],
-                        [
-                            'method' => 'delete',
-                            'confirm' => __('Are you sure you want to delete # {0}?', {{ pk|raw }}),
-                            'class' => 'hover:text-red-800',
-                        ]
-                    ) ?>
+                    <?= $this->Html->link(__('Delete'), ['action' => 'deleteConfirm', {{ pk|raw }}], ['class' => 'hover:text-red-800']) ?>
 {% endif %}
                 </td>
             </tr>
