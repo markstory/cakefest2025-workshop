@@ -18,16 +18,17 @@
                 echo $this->Html->link(
                     __('Edit Issue'),
                     ['action' => 'edit', $issue->id],
-                    ['class' => 'p-2 hover:text-red-800', 'role' => 'menuitem'],
+                    ['class' => 'p-2 hover:text-red-800 text-left', 'role' => 'menuitem'],
                 );
-                echo $this->Form->link(
+                echo $this->Html->link(
                     __('Delete Issue'),
                     ['action' => 'deleteConfirm', $issue->id],
+                    ['class' => 'p-2 hover:text-red-800 text-left', 'role' => 'menuitem'],
                 );
                 echo $this->Html->link(
                     __('New Issue'),
                     ['action' => 'add'],
-                    ['class' => 'p-2 hover:text-red-800', 'role' => 'menuitem'],
+                    ['class' => 'p-2 hover:text-red-800 text-left', 'role' => 'menuitem'],
                 );
             },
         ]); ?>
@@ -55,6 +56,11 @@
             <td><?= h($issue->modified) ?></td>
         </tr>
     </table>
+
+<div class="text pb-2">
+    <strong><?= __('Description') ?></strong>
+    <?= $this->Text->autoParagraph(h($issue->description)); ?>
+</div>
 
     <div class="mt-5">
         <h4 class="text-xl mb-2"><?= __('Labels') ?></h4>
