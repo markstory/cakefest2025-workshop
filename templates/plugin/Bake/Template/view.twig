@@ -127,7 +127,7 @@
     {%~ endif %}
 {% endfor %}
 
-{% set relations = viewData.associations.BelongsToMany|merge(associations.HasMany) %}
+{% set relations = viewData.associations.BelongsToMany|merge(viewData.associations.HasMany) %}
 {% set displayAssociations = viewData.displayAssociations %}
 {% for alias, details in relations %}
     {%~ if displayAssociations is empty or alias in displayAssociations %}
