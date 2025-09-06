@@ -20,14 +20,9 @@
                     ['action' => 'edit', $issue->id],
                     ['class' => 'p-2 hover:text-red-800', 'role' => 'menuitem'],
                 );
-                echo $this->Form->postLink(
+                echo $this->Form->link(
                     __('Delete Issue'),
-                    ['action' => 'delete', $issue->id],
-                    [
-                        'confirm' => __('Are you sure you want to delete # {0}?', $issue->id),
-                        'class' => 'p-2 hover:text-red-800',
-                        'role' => 'menuitem',
-                    ],
+                    ['action' => 'deleteConfirm', $issue->id],
                 );
                 echo $this->Html->link(
                     __('New Issue'),

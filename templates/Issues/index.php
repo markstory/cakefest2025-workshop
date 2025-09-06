@@ -22,27 +22,19 @@
             <tbody>
                 <?php foreach ($issues as $issue): ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:p-2">
-                <td class="text-left">
+                    <td class="text-left">
                     <?= $this->Html->link(h($issue->title), ['action' => 'view', $issue->id], ['class' => 'hover:text-red-800']) ?>
                 </td>
-                    <td class="text-left">
-                    <?= $issue->hasValue('project')
-                        ? $this->Html->link($issue->project->name, ['controller' => 'Projects', 'action' => 'view', $issue->project->id], ['class' => 'hover:text-red-800'])
-                        : ''
-                    ?></td>
-                <td class="text-left"><?= h($issue->created) ?></td>
-                <td class="text-left"><?= h($issue->modified) ?></td>
-                <td class="flex justify-center items-center gap-2">
+                        <td class="text-left">
+                <?= $issue->hasValue('project')
+                    ? $this->Html->link($issue->project->name, ['controller' => 'Projects', 'action' => 'view', $issue->project->id], ['class' => 'hover:text-red-800'])
+                    : ''
+                ?></td>
+                        <td class="text-left"><?= h($issue->created) ?></td>
+                        <td class="text-left"><?= h($issue->modified) ?></td>
+                    <td class="flex justify-center items-center gap-2">
                     <?= $this->Html->link(__('Edit'), ['action' => 'edit', $issue->id], ['class' => 'hover:text-red-800']) ?>
-                    <?= $this->Form->postLink(
-                        __('Delete'),
-                        ['action' => 'delete', $issue->id],
-                        [
-                            'method' => 'delete',
-                            'confirm' => __('Are you sure you want to delete # {0}?', $issue->id),
-                            'class' => 'hover:text-red-800',
-                        ]
-                    ) ?>
+                    <?= $this->Html->link(__('Delete'), ['action' => 'deleteConfirm', $issue->id], ['class' => 'hover:text-red-800']) ?>
                 </td>
             </tr>
             <?php endforeach; ?>

@@ -39,6 +39,6 @@
             echo $this->Form->control('labels._ids', ['options' => $labels]);
         ?>
     </fieldset>
-    <?= $this->Form->button(__('Submit')) ?>
+    <?= $this->Form->button(__('Submit'), ['class' => 'bg-red-800 p-2 text-white rounded-sm']) ?>
     <?= $this->Form->end() ?>
 </div>
