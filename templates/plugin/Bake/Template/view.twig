@@ -37,16 +37,17 @@
                 echo $this->Html->link(
                     __('Edit {{ singularHumanName }}'),
                     ['action' => 'edit', {{ pK|raw }}],
-                    ['class' => 'p-2 hover:text-red-800', 'role' => 'menuitem'],
+                    ['class' => 'p-2 hover:text-red-800 text-left', 'role' => 'menuitem'],
                 );
-                echo $this->Form->link(
+                echo $this->Html->link(
                     __('Delete {{ singularHumanName }}'),
                     ['action' => 'deleteConfirm', {{ pK|raw }}],
+                    ['class' => 'p-2 hover:text-red-800 text-left', 'role' => 'menuitem'],
                 );
                 echo $this->Html->link(
                     __('New {{ singularHumanName }}'),
                     ['action' => 'add'],
-                    ['class' => 'p-2 hover:text-red-800', 'role' => 'menuitem'],
+                    ['class' => 'p-2 hover:text-red-800 text-left', 'role' => 'menuitem'],
                 );
             },
         ]); ?>
