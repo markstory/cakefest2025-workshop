@@ -95,4 +95,32 @@ class ProjectsTable extends Table
 
         return $rules;
     }
+    /**
+     * Returns the configuration for this table.
+     *
+     * @param string $template The view name being generated.
+     * @param string $key The config key to get.
+     * @return mixed
+     */
+    public function bakeConfig(string $template, string $key): mixed
+    {
+        if ($template === 'view') {
+            if ($key === 'fields') {
+                return ['organization_id', 'slug', 'name', 'created', 'modified', 'organization', 'issues'];
+            }
+            if ($key === 'displayAssociations') {
+                // Associations names to be displayed in 'related' tables.
+                return [
+                    'Issues',
+                ];
+            }
+        }
+        if ($template === 'index') {
+            if ($key === 'fields') {
+                return ['slug', 'name', 'created', 'modified'];
+            }
+        }
+
+        return null;
+    }
 }

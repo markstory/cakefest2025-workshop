@@ -110,6 +110,11 @@ class LabelsTable extends Table
                 return ['slug', 'color', 'created', 'modified', 'organization'];
             }
         }
+        if ($template === 'index') {
+            if ($key === 'fields') {
+                return ['slug', 'color', 'created', 'modified', 'organization'];
+            }
+        }
 
         return null;
     }

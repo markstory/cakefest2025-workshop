@@ -134,6 +134,14 @@ class IssuesTable extends Table
                     'labels',
                 ];
             }
+            if ($key === 'relatedFields') {
+                return [
+                    'id',
+                    'title',
+                    'description',
+                    'created',
+                ];
+            }
             if ($key === 'displayAssociations') {
                 // Associations names to be displayed in 'related' tables.
                 return [

@@ -44,7 +44,9 @@ class AppBakeHelper extends Helper
                 $assoc = $associationCollection->get($alias);
                 $target = $assoc->getTarget();
                 if (method_exists($target, 'bakeConfig')) {
-                    $associations[$type][$alias]['fields'] = $assoc->getTarget()->bakeConfig('view', 'fields');
+                    $relatedFields = $target->bakeConfig('view', 'relatedFields')
+                        ?? $target->bakeConfig('index', 'fields');
+                    $associations[$type][$alias]['fields'] = $relatedFields;
                 }
             }
         }
