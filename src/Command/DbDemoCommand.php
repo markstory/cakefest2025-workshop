@@ -175,10 +175,19 @@ class DbDemoCommand extends Command
         // Same as postLink() but uses a simulated DELETE request instead.
         $view->Form->deleteLink(...);
 
+        // script blocks now support simple script tags
+        // enabling syntax highlighting and LSP for inline scripts.
+        $view->Html->scriptStart();
+        ?>
+        <script>
+        alert('hello');
+        </script>
+        <?php
+        $view->Html->scriptEnd();
+
         // Create a Javascript import map for ES6 modules
         // I'll demo this later.
         $view->Html->importMap($map);
-
 
         // Authentication improvements //
         $authentication = new AuthenticationService();
