@@ -102,4 +102,17 @@ class IssueCommentsController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
+    /**
+     * Delete confirm method
+     *
+     * @param string|null $id Issue Comment id.
+     * @return \Cake\Http\Response|null Redirects to index.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function deleteConfirm($id = null)
+    {
+        $issueComment = $this->IssueComments->get($id);
+        $this->set('issueComment', $issueComment);
+    }
 }

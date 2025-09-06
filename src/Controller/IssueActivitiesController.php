@@ -100,4 +100,17 @@ class IssueActivitiesController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
+    /**
+     * Delete confirm method
+     *
+     * @param string|null $id Issue Activity id.
+     * @return \Cake\Http\Response|null Redirects to index.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function deleteConfirm($id = null)
+    {
+        $issueActivity = $this->IssueActivities->get($id);
+        $this->set('issueActivity', $issueActivity);
+    }
 }

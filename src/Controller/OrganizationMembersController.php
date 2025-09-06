@@ -102,4 +102,17 @@ class OrganizationMembersController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
+    /**
+     * Delete confirm method
+     *
+     * @param string|null $id Organization Member id.
+     * @return \Cake\Http\Response|null Redirects to index.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function deleteConfirm($id = null)
+    {
+        $organizationMember = $this->OrganizationMembers->get($id);
+        $this->set('organizationMember', $organizationMember);
+    }
 }

@@ -102,4 +102,17 @@ class LabelsController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
+    /**
+     * Delete confirm method
+     *
+     * @param string|null $id Label id.
+     * @return \Cake\Http\Response|null Redirects to index.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function deleteConfirm($id = null)
+    {
+        $label = $this->Labels->get($id);
+        $this->set('label', $label);
+    }
 }
