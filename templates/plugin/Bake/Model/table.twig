@@ -79,6 +79,13 @@ class {{ name }}Table extends Table{{ fileBuilder.classBuilder.implements ? ' im
 {%- for behavior, behaviorData in behaviors %}
         $this->addBehavior('{{ behavior }}'{{ (behaviorData ? (", " ~ Bake.exportArray(behaviorData, 2)|raw ~ '') : '')|raw }});
 {% endfor %}
+{% if 'slug' in fields %}
+    {%~ set slugConfig = {"label": displayField ?: 'title'} %}
+    {%~ if 'organization_id' in fields %}
+        {%~ set slugConfig = slugConfig|merge({'scopeFields': ['organization_id']}) %}
+    {%~ endif %}
+        $this->addBehavior('Sluggable'{{ (slugConfig ? (", " ~ Bake.exportArray(slugConfig, 2)|raw ~ '') : '')|raw }});
+{% endif %}
 
 {%- if associations.belongsTo or associations.hasMany or associations.belongsToMany %}
 
