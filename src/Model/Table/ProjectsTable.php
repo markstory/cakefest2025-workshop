@@ -47,6 +47,10 @@ class ProjectsTable extends Table
         $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
+        $this->addBehavior('Sluggable', [
+            'label' => 'name',
+            'scopeFields' => ['organization_id'],
+        ]);
 
         $this->belongsTo('Organizations', [
             'foreignKey' => 'organization_id',
@@ -95,6 +99,7 @@ class ProjectsTable extends Table
 
         return $rules;
     }
+
     /**
      * Returns the configuration for this table.
      *
