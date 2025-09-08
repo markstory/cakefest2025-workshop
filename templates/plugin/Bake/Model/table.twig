@@ -165,7 +165,9 @@ class {{ name }}Table extends Table{{ fileBuilder.classBuilder.implements ? ' im
         return '{{ connection }}';
     }
 {% endif %}
-{% set generatedFunctions = generatedFunctions|merge(['bakeConfig']) %}
+{% set userFunctions = fileBuilder.classBuilder.userFunctions(generatedFunctions) %}
+{% if userFunctions['bakeConfig'] is not defined %}
+
     /**
      * Returns the configuration for this table.
      *
@@ -180,10 +182,15 @@ class {{ name }}Table extends Table{{ fileBuilder.classBuilder.implements ? ' im
                 return {{ Bake.exportArray(fields) }};
             }
         }
+        if ($template === 'index') {
+            if ($key === 'fields') {
+                return {{ Bake.exportArray(fields) }};
+            }
+        }
 
         return null;
     }
-{% set userFunctions = fileBuilder.classBuilder.userFunctions(generatedFunctions) %}
+{% endif %}
 {% if userFunctions %}
 
     {{~ Bake.concat('\n\n', userFunctions) }}
