@@ -13,17 +13,27 @@
  * @license       https://www.opensource.org/licenses/mit-license.php MIT License
  */
 #}
+{% set schema = modelObj.schema() %}
+{% set hasSlug = schema.hasColumn('slug') %}
     /**
      * Delete method
      *
+{% if hasSlug %}
+     * @param string|null $slug {{ singularHumanName }} slug.
+{% else %}
      * @param string|null $id {{ singularHumanName }} id.
+{% endif %}
      * @return \Cake\Http\Response|null Redirects to index.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function delete($id = null)
+    public function delete({% if hasSlug %}$slug = null{% else %}$id = null{% endif %})
     {
         $this->request->allowMethod(['post', 'delete']);
+{% if hasSlug %}
+        ${{ singularName }} = $this->{{ currentModelName }}->findBySlug($slug)->firstOrFail();
+{% else %}
         ${{ singularName }} = $this->{{ currentModelName }}->get($id);
+{% endif %}
 {% if Bake.hasPlugin('Authorization') %}
         $this->Authorization->authorize(${{ singularName }});
 {% endif %}
@@ -39,13 +49,21 @@
     /**
      * Delete confirm method
      *
+{% if hasSlug %}
+     * @param string|null $slug {{ singularHumanName }} slug.
+{% else %}
      * @param string|null $id {{ singularHumanName }} id.
+{% endif %}
      * @return \Cake\Http\Response|null Redirects to index.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function deleteConfirm($id = null)
+    public function deleteConfirm({% if hasSlug %}$slug = null{% else %}$id = null{% endif %})
     {
+{% if hasSlug %}
+        ${{ singularName }} = $this->{{ currentModelName }}->findBySlug($slug)->firstOrFail();
+{% else %}
         ${{ singularName }} = $this->{{ currentModelName }}->get($id);
+{% endif %}
 {% if Bake.hasPlugin('Authorization') %}
         $this->Authorization->authorize(${{ singularName }}, 'delete');
 {% endif %}
