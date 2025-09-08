@@ -27,13 +27,13 @@ class LabelsController extends AppController
     /**
      * View method
      *
-     * @param string|null $id Label id.
+     * @param string|null $slug Label slug.
      * @return \Cake\Http\Response|null|void Renders view
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function view($id = null)
+    public function view($slug = null)
     {
-        $label = $this->Labels->get($id, contain: ['Organizations', 'Issues']);
+        $label = $this->Labels->findBySlug($slug, contain: ['Organizations', 'Issues'])->firstOrFail();
         $this->set(compact('label'));
     }
 
@@ -62,13 +62,13 @@ class LabelsController extends AppController
     /**
      * Edit method
      *
-     * @param string|null $id Label id.
+     * @param string|null $slug Label slug.
      * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function edit($id = null)
+    public function edit($slug = null)
     {
-        $label = $this->Labels->get($id, contain: ['Issues']);
+        $label = $this->Labels->findBySlug($slug, contain: ['Issues'])->firstOrFail();
         if ($this->request->is(['patch', 'post', 'put'])) {
             $label = $this->Labels->patchEntity($label, $this->request->getData());
             if ($this->Labels->save($label)) {
@@ -86,14 +86,14 @@ class LabelsController extends AppController
     /**
      * Delete method
      *
-     * @param string|null $id Label id.
+     * @param string|null $slug Label slug.
      * @return \Cake\Http\Response|null Redirects to index.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function delete($id = null)
+    public function delete($slug = null)
     {
         $this->request->allowMethod(['post', 'delete']);
-        $label = $this->Labels->get($id);
+        $label = $this->Labels->findBySlug($slug)->firstOrFail();
         if ($this->Labels->delete($label)) {
             $this->Flash->success(__('The label has been deleted.'));
         } else {
@@ -106,13 +106,13 @@ class LabelsController extends AppController
     /**
      * Delete confirm method
      *
-     * @param string|null $id Label id.
+     * @param string|null $slug Label slug.
      * @return \Cake\Http\Response|null Redirects to index.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function deleteConfirm($id = null)
+    public function deleteConfirm($slug = null)
     {
-        $label = $this->Labels->get($id);
+        $label = $this->Labels->findBySlug($slug)->firstOrFail();
         $this->set('label', $label);
     }
 }

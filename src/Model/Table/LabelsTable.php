@@ -112,12 +112,12 @@ class LabelsTable extends Table
     {
         if ($template === 'view') {
             if ($key === 'fields') {
-                return ['slug', 'color', 'created', 'modified', 'organization'];
+                return ['slug', 'color', 'created', 'modified'];
             }
         }
         if ($template === 'index') {
             if ($key === 'fields') {
-                return ['slug', 'color', 'created', 'modified', 'organization'];
+                return ['slug', 'color', 'created', 'modified'];
             }
         }
 
