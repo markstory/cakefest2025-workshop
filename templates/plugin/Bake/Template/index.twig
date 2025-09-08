@@ -22,6 +22,7 @@
 {% set AppBake = _view.loadHelper('AppBake') %}
 {% set done = [] %}
 {% set fields = AppBake.templateIndexData(modelObject, indexColumns, ['binary', 'text']) %}
+{% set hasSlug = schema.hasColumn('slug') %}
 {% set actions = ['view', 'edit', 'delete'] %}
 {% if "title" in fields %}
     {%- set viewField = 'title' %}
@@ -29,6 +30,11 @@
 {% elseif "name" in fields %}
     {%- set viewField = 'name' %}}
     {%- set actions = ['edit', 'delete'] %}
+{% endif %}
+{% if hasSlug %}
+    {%~ set linkField = 'slug' %}
+{% else %}
+    {%~ set linkField = primaryKey[0] %}
 {% endif %}
 {% set skipFields = ['id', 'slug'] %}
     <div class="py-3 pb-5 flex justify-between items-center">
@@ -70,7 +76,7 @@
             {%~ set supportsLabel = Bake.enumSupportsLabel(field, schema) %}
             {%~ if field == viewField %}
                 <td class="text-left">
-                    <?= $this->Html->link(h(${{ singularVar }}->{{ field }}), ['action' => 'view', ${{ singularVar }}->{{ primaryKey[0] }}], ['class' => 'hover:text-red-800']) ?>
+                    <?= $this->Html->link(h(${{ singularVar }}->{{ field }}), ['action' => 'view', ${{ singularVar }}->{{ linkField }}], ['class' => 'hover:text-red-800']) ?>
                 </td>
             {%~ elseif columnData.type starts with 'enum-' %}
                 <td class="text-center"><?= ${{ singularVar }}->{{ field }} === null ? '' : h(${{ singularVar }}->{{ field }}->{% if supportsLabel %}label(){% else %}value{% endif %}) ?></td>
@@ -86,7 +92,7 @@
         {%~ endif %}
     {% endif %}
 {% endfor %}
-{% set pk = '$' ~ singularVar ~ '->' ~ primaryKey[0] %}
+{% set pk = '$' ~ singularVar ~ '->' ~ linkField %}
                 <td class="flex justify-center items-center gap-2">
 {% if 'view' in actions %}
                     <?= $this->Html->link(__('View'), ['action' => 'view', {{ pk|raw }}], ['class' => 'hover:text-red-800']) ?>

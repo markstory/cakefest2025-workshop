@@ -19,6 +19,7 @@
  * @var \{{ entityClass }} ${{ singularVar }}
  */
 ?>
+{% set hasSlug = schema.hasColumn('slug') %}
 {% set AppBake = _view.loadHelper('AppBake') %}
 {% set associations = {'BelongsTo': [], 'HasOne': [], 'HasMany': [], 'BelongsToMany': []}|merge(associations) %}
 {% set viewData = AppBake.templateViewData(modelObject, associations) %}
@@ -36,12 +37,20 @@
             'content' => function () use (${{ singularVar }}): void {
                 echo $this->Html->link(
                     __('Edit {{ singularHumanName }}'),
+{% if hasSlug %}
+                    ['action' => 'edit', ${{ singularVar }}->slug],
+{% else %}
                     ['action' => 'edit', {{ pK|raw }}],
+{% endif %}
                     ['class' => 'p-2 hover:text-red-800 text-left', 'role' => 'menuitem'],
                 );
                 echo $this->Html->link(
                     __('Delete {{ singularHumanName }}'),
+{% if hasSlug %}
+                    ['action' => 'deleteConfirm', ${{ singularVar }}->slug],
+{% else %}
                     ['action' => 'deleteConfirm', {{ pK|raw }}],
+{% endif %}
                     ['class' => 'p-2 hover:text-red-800 text-left', 'role' => 'menuitem'],
                 );
                 echo $this->Html->link(
