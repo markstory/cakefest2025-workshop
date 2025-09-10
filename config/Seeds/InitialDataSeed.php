@@ -96,14 +96,14 @@ class InitialDataSeed extends BaseSeed
             [
                 'organization_id' => 1,
                 'slug' => 'website-redesign',
-                'name' => 'Website Redesign',
+                'title' => 'Website Redesign',
                 'created' => $now,
                 'modified' => $now,
             ],
             [
                 'organization_id' => 1,
                 'slug' => 'mobile-app',
-                'name' => 'Mobile App',
+                'title' => 'Mobile App',
                 'created' => $now,
                 'modified' => $now,
             ],
