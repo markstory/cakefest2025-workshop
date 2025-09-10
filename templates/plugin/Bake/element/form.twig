@@ -47,34 +47,29 @@
     <fieldset>
         <?php
 {% for field in fields %}
-{%- if field not in primaryKey %}
-    {%- if keyFields[field] is defined %}
-        {%- set fieldData = Bake.columnData(field, schema) %}
-        {%- if fieldData.null %}
+    {%~ if field not in primaryKey  and ((hasSlug and field != 'slug') or not hasSlug) %}
+        {%~ if keyFields[field] is defined %}
+            {%~ set fieldData = Bake.columnData(field, schema) %}
+            {%~ if fieldData.null %}
             echo $this->Form->control('{{ field }}', ['options' => ${{ keyFields[field] }}, 'empty' => true]);
-                    {{- "\n" }}
-        {%- else %}
+            {%~ else %}
             echo $this->Form->control('{{ field }}', ['options' => ${{ keyFields[field] }}]);
-                    {{- "\n" }}
-        {%- endif %}
-    {%- elseif field not in ['created', 'modified', 'updated'] %}
-        {%- set fieldData = Bake.columnData(field, schema) %}
-        {%- if fieldData.type in ['date', 'datetime', 'time'] and fieldData.null %}
+            {%~ endif %}
+        {%~ elseif field not in ['created', 'modified', 'updated'] %}
+            {%~ set fieldData = Bake.columnData(field, schema) %}
+            {%~ if fieldData.type in ['date', 'datetime', 'time'] and fieldData.null %}
             echo $this->Form->control('{{ field }}', ['empty' => true]);
-            {{- "\n" }}
-        {%- else %}
+            {%~ else %}
             echo $this->Form->control('{{ field }}');
-            {{- "\n" }}
-        {%- endif %}
-    {%- endif %}
-{%- endif %}
-{%- endfor %}
+            {%~ endif %}
+        {%~ endif %}
+    {%~ endif %}
+{% endfor %}
 
-{%- if associations.BelongsToMany is defined %}
-{%- for assocName, assocData in associations.BelongsToMany %}
+{% if associations.BelongsToMany is defined %}
+    {%~ for assocName, assocData in associations.BelongsToMany %}
             echo $this->Form->control('{{ assocData.property }}._ids', ['options' => ${{ assocData.variable }}]);
-        {{- "\n" }}
-{%- endfor %}
+    {%~ endfor %}
 {% endif %}
         ?>
     </fieldset>
