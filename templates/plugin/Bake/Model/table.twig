@@ -13,8 +13,10 @@
  * @license       https://www.opensource.org/licenses/mit-license.php MIT License
  */
 #}
+{% set AppBake = _view.loadHelper('AppBake') %}
 {% set annotations = DocBlock.buildTableAnnotations(associations, associationInfo, behaviors, entity, namespace) %}
 {% set generatedFunctions = ['initialize'] %}
+{% set hasSlug = 'slug' in fields %}
 {{ element('Bake.file_header', {
     namespace: fileBuilder.namespace,
     classImports: fileBuilder.classImports(['Cake\\ORM\\Query\\SelectQuery', 'Cake\\ORM\\RulesChecker', 'Cake\\ORM\\Table', 'Cake\\Validation\\Validator']),
@@ -46,68 +48,54 @@ class {{ name }}Table extends Table{{ fileBuilder.classBuilder.implements ? ' im
 {% if table %}
         $this->setTable('{{ table }}');
 {% endif %}
+{%~ if displayField %}
 
-{%- if displayField %}
         $this->setDisplayField({{ (displayField is iterable ? Bake.exportArray(displayField) : Bake.exportVar(displayField))|raw }});
 {% endif %}
+{% if primaryKey %}
 
-{%- if primaryKey %}
-    {%- if primaryKey is iterable and primaryKey|length > 1 %}
+    {%~ if primaryKey is iterable and primaryKey|length > 1 %}
         $this->setPrimaryKey({{ Bake.exportArray(primaryKey)|raw }});
-        {{- "\n" }}
-    {%- else %}
+    {%~ else %}
         $this->setPrimaryKey('{{ primaryKey|as_array|first }}');
-        {{- "\n" }}
-    {%- endif %}
+    {%~ endif %}
 {% endif %}
+{%~ if enums %}
 
-{%- if enums %}
-
-{% endif %}
-
-{%- if enums %}
-
-{%- for name, className in enums %}
+    {%~ for name, className in enums %}
         $this->getSchema()->setColumnType('{{ name }}', \Cake\Database\Type\EnumType::from(\{{ className }}::class));
-{% endfor %}
+    {%~ endfor %}
 {% endif %}
+{% if behaviors %}
 
-{%- if behaviors %}
-
-{% endif %}
-
-{%- for behavior, behaviorData in behaviors %}
+    {%~ for behavior, behaviorData in behaviors %}
         $this->addBehavior('{{ behavior }}'{{ (behaviorData ? (", " ~ Bake.exportArray(behaviorData, 2)|raw ~ '') : '')|raw }});
-{% endfor %}
+    {%~ endfor %}
+{% endif %}
 {% if 'slug' in fields %}
-    {%~ set slugConfig = {"label": displayField ?: 'title'} %}
+    {%~ set slugConfig = {"label": [displayField ?: 'title']} %}
     {%~ if 'organization_id' in fields %}
         {%~ set slugConfig = slugConfig|merge({'scopeFields': ['organization_id']}) %}
     {%~ endif %}
         $this->addBehavior('Sluggable'{{ (slugConfig ? (", " ~ Bake.exportArray(slugConfig, 2)|raw ~ '') : '')|raw }});
 {% endif %}
+{%~ if associations.belongsTo or associations.hasMany or associations.belongsToMany %}
 
-{%- if associations.belongsTo or associations.hasMany or associations.belongsToMany %}
-
-{% endif %}
-
-{%- for type, assocs in associations %}
-    {%- for assoc in assocs %}
-        {%- set assocData = [] %}
-        {%- for key, val in assoc %}
-            {%- if key is not same as('alias') %}
-                {%- set assocData = assocData|merge({(key): val}) %}
-            {%- endif %}
-        {%- endfor %}
+{%~ endif %}
+{%~ for type, assocs in associations %}
+    {%~ for assoc in assocs %}
+        {%~ set assocData = [] %}
+        {%~ for key, val in assoc %}
+            {%~ if key is not same as('alias') %}
+                {%~ set assocData = assocData|merge({(key): val}) %}
+            {%~ endif %}
+        {%~ endfor %}
         $this->{{ type }}('{{ assoc.alias }}', {{ Bake.exportArray(assocData, 2)|raw }});
-        {{- "\n" }}
-    {%- endfor %}
+    {%~ endfor %}
 {% endfor %}
     }
-{{- "\n" }}
-
-{%- if validation %}
-{% set generatedFunctions = generatedFunctions|merge(['validationDefault']) %}
+{%~ if validation %}
+    {%~ set generatedFunctions = generatedFunctions|merge(['validationDefault']) %}
 
     /**
      * Default validation rules.
@@ -117,25 +105,24 @@ class {{ name }}Table extends Table{{ fileBuilder.classBuilder.implements ? ' im
      */
     public function validationDefault(Validator $validator): Validator
     {
-{% for field, rules in validation %}
-{% set validationMethods = Bake.getValidationMethods(field, rules) %}
-{% if validationMethods %}
+    {%~ for field, rules in validation %}
+        {%~ set validationMethods = AppBake.getValidationMethods(field, rules) %}
+        {%~ if validationMethods %}
         $validator
-{% for validationMethod in validationMethods %}
-{% if loop.last %}
-{% set validationMethod = validationMethod ~ ';' %}
-{% endif %}
+            {%~ for validationMethod in validationMethods %}
+                {%~ if loop.last %}
+                    {%~ set validationMethod = validationMethod ~ ';' %}
+                {%~ endif %}
             {{ validationMethod|raw }}
-{% endfor %}
+            {%~ endfor %}
 
-{% endif %}
-{% endfor %}
+        {%~ endif %}
+    {%~ endfor %}
         return $validator;
     }
 {% endif %}
-
-{%- if rulesChecker %}
-{% set generatedFunctions = generatedFunctions|merge(['buildRules']) %}
+{% if rulesChecker %}
+    {% set generatedFunctions = generatedFunctions|merge(['buildRules']) %}
 
     /**
      * Returns a rules checker object that will be used for validating
@@ -146,21 +133,20 @@ class {{ name }}Table extends Table{{ fileBuilder.classBuilder.implements ? ' im
      */
     public function buildRules(RulesChecker $rules): RulesChecker
     {
-{% for rule in rulesChecker %}
-{% set rule_fields = Bake.exportArray(rule.fields) %}
-{% set options = '' %}
-{% for optionName, optionValue in rule.options %}
-    {%~ set options = (loop.first ? '[' : options) ~ "'#{optionName}' => " ~ Bake.exportVar(optionValue) ~ (loop.last ? ']' : ', ') %}
-{% endfor %}
+    {%~ for rule in rulesChecker %}
+        {%~ set rule_fields = Bake.exportArray(rule.fields) %}
+        {%~ set options = '' %}
+        {%~ for optionName, optionValue in rule.options %}
+            {%~ set options = (loop.first ? '[' : options) ~ "'#{optionName}' => " ~ Bake.exportVar(optionValue) ~ (loop.last ? ']' : ', ') %}
+        {%~ endfor %}
         $rules->add($rules->{{ rule.name }}({{ rule_fields|raw }}{{ (rule.extra|default ? ", '#{rule.extra}'" : '')|raw }}{{ (options ? ', ' ~ options : '')|raw }}), ['errorField' => '{{ rule.fields[0] }}']);
-{% endfor %}
+    {%~ endfor %}
 
         return $rules;
     }
 {% endif %}
-
-{%- if connection is not same as('default') %}
-{% set generatedFunctions = generatedFunctions|merge(['defaultConnectionName']) %}
+{% if connection is not same as('default') %}
+    {% set generatedFunctions = generatedFunctions|merge(['defaultConnectionName']) %}
 
     /**
      * Returns the database connection name to use by default.
