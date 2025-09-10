@@ -47,7 +47,7 @@
     <fieldset>
         <?php
 {% for field in fields %}
-    {%~ if field not in primaryKey  and ((hasSlug and field != 'slug') or not hasSlug) %}
+    {%~ if field not in primaryKey and ((hasSlug and field != 'slug') or not hasSlug) %}
         {%~ if keyFields[field] is defined %}
             {%~ set fieldData = Bake.columnData(field, schema) %}
             {%~ if fieldData.null %}
