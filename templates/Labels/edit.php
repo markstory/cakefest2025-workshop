@@ -33,6 +33,7 @@
         <?php
             echo $this->Form->control('organization_id', ['options' => $organizations]);
             echo $this->Form->control('color');
+            echo $this->Form->control('title');
 
             echo $this->Form->control('issues._ids', ['options' => $issues]);
         ?>

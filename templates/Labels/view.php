@@ -9,7 +9,7 @@
     <div class="flex justify-between">
         <div class="flex gap-2 mb-3">
             <?= $this->Html->link('< ', ['action' => 'index'], ['class' => 'text-xl hover:text-red-800', 'title' => __('List Labels')]) ?>
-            <h3 class="font-bold text-xl"><?= h($label->slug) ?></h3>
+            <h3 class="font-bold text-xl"><?= h($label->title) ?></h3>
         </div>
         <?= $this->element('components/drop-down', [
             'id' => 'label-view-action-menu',
@@ -36,8 +36,12 @@
     </div>
     <table>
         <tr class="*:pb-2">
-            <th class="text-left pr-2"><?= __('Slug') ?></th>
-            <td><?= h($label->slug) ?></td>
+            <th class="text-left pr-2"><?= __('Organization') ?></th>
+            <td><?= $label->hasValue('organization') ? $this->Html->link($label->organization->name, ['controller' => 'Organizations', 'action' => 'view', $label->organization->id], ['class' => 'hover:text-red-800']) : '' ?></td>
+        </tr>
+        <tr class="*:pb-2">
+            <th class="text-left pr-2"><?= __('Title') ?></th>
+            <td><?= h($label->title) ?></td>
         </tr>
         <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('Color') ?></th>

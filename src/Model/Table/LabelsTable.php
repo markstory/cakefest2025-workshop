@@ -43,12 +43,14 @@ class LabelsTable extends Table
         parent::initialize($config);
 
         $this->setTable('labels');
-        $this->setDisplayField('slug');
+
+        $this->setDisplayField('title');
+
         $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
         $this->addBehavior('Sluggable', [
-            'label' => 'slug',
+            'label' => ['title'],
             'scopeFields' => ['organization_id'],
         ]);
 
@@ -77,12 +79,16 @@ class LabelsTable extends Table
 
         $validator
             ->scalar('slug')
-            ->requirePresence('slug', 'create')
             ->notEmptyString('slug');
 
         $validator
             ->scalar('color')
             ->allowEmptyString('color');
+
+        $validator
+            ->scalar('title')
+            ->maxLength('title', 255)
+            ->allowEmptyString('title');
 
         return $validator;
     }
@@ -112,12 +118,12 @@ class LabelsTable extends Table
     {
         if ($template === 'view') {
             if ($key === 'fields') {
-                return ['slug', 'color', 'created', 'modified'];
+                return ['organization_id', 'title', 'color', 'created', 'modified', 'organization', 'issues'];
             }
         }
         if ($template === 'index') {
             if ($key === 'fields') {
-                return ['slug', 'color', 'created', 'modified'];
+                return ['organization_id', 'title', 'slug', 'color', 'created', 'modified'];
             }
         }
 

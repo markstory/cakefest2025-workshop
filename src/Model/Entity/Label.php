@@ -14,6 +14,7 @@ use Cake\ORM\Entity;
  * @property string|null $color
  * @property \Cake\I18n\DateTime|null $created
  * @property \Cake\I18n\DateTime|null $modified
+ * @property string|null $title
  *
  * @property \App\Model\Entity\Organization $organization
  * @property \App\Model\Entity\Issue[] $issues
@@ -35,6 +36,7 @@ class Label extends Entity
         'color' => true,
         'created' => true,
         'modified' => true,
+        'title' => true,
         'organization' => true,
         'issues' => true,
     ];
