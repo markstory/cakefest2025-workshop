@@ -43,12 +43,14 @@ class ProjectsTable extends Table
         parent::initialize($config);
 
         $this->setTable('projects');
+
         $this->setDisplayField('name');
+
         $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
         $this->addBehavior('Sluggable', [
-            'label' => 'name',
+            'label' => ['name'],
             'scopeFields' => ['organization_id'],
         ]);
 
@@ -75,7 +77,6 @@ class ProjectsTable extends Table
 
         $validator
             ->scalar('slug')
-            ->requirePresence('slug', 'create')
             ->notEmptyString('slug');
 
         $validator
@@ -117,6 +118,13 @@ class ProjectsTable extends Table
                 // Associations names to be displayed in 'related' tables.
                 return [
                     'Issues',
+                ];
+            }
+            if ($key === 'relatedFields') {
+                return [
+                    'name',
+                    'created',
+                    'modified',
                 ];
             }
         }

@@ -37,7 +37,7 @@
     <table>
         <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('Project') ?></th>
-            <td><?= $issue->hasValue('project') ? $this->Html->link($issue->project->name, ['controller' => 'Projects', 'action' => 'view', $issue->project->id], ['class' => 'hover:text-red-800']) : '' ?></td>
+            <td><?= $issue->hasValue('project') ? $this->Html->link($issue->project->name, ['controller' => 'Projects', 'action' => 'view', $issue->project->slug], ['class' => 'hover:text-red-800']) : '' ?></td>
         </tr>
         <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('Assigned User Id') ?></th>
@@ -90,6 +90,8 @@
                 </tr>
                 <?php endforeach; ?>
             </table>
+        <?php else : ?>
+            <p class="m-4 p-2 bg-gray-100"><?= __('No labels found.') ?></p>
         <?php endif; ?>
     </div>
 </div>

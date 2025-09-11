@@ -27,16 +27,17 @@ class ProjectsController extends AppController
     /**
      * View method
      *
-     * @param string|null $id Project id.
+     * @param string|null $slug Project slug.
      * @return \Cake\Http\Response|null|void Renders view
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function view($id = null)
+    public function view($slug = null)
     {
-        $project = $this->Projects->get($id, contain: ['Organizations', 'Issues']);
+        $project = $this->Projects->findBySlug($slug)
+            ->contain(['Organizations', 'Issues'])
+            ->firstOrFail();
         $this->set(compact('project'));
     }
-
     /**
      * Add method
      *
@@ -61,13 +62,15 @@ class ProjectsController extends AppController
     /**
      * Edit method
      *
-     * @param string|null $id Project id.
+     * @param string|null $slug Project slug.
      * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function edit($id = null)
+    public function edit($slug = null)
     {
-        $project = $this->Projects->get($id, contain: []);
+        $project = $this->Projects->findBySlug($slug)
+            ->contain([])
+            ->firstOrFail();
         if ($this->request->is(['patch', 'post', 'put'])) {
             $project = $this->Projects->patchEntity($project, $this->request->getData());
             if ($this->Projects->save($project)) {
@@ -80,18 +83,17 @@ class ProjectsController extends AppController
         $organizations = $this->Projects->Organizations->find('list', limit: 200)->all();
         $this->set(compact('project', 'organizations'));
     }
-
     /**
      * Delete method
      *
-     * @param string|null $id Project id.
+     * @param string|null $slug Project slug.
      * @return \Cake\Http\Response|null Redirects to index.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function delete($id = null)
+    public function delete($slug = null)
     {
         $this->request->allowMethod(['post', 'delete']);
-        $project = $this->Projects->get($id);
+        $project = $this->Projects->findBySlug($slug)->firstOrFail();
         if ($this->Projects->delete($project)) {
             $this->Flash->success(__('The project has been deleted.'));
         } else {
@@ -104,13 +106,13 @@ class ProjectsController extends AppController
     /**
      * Delete confirm method
      *
-     * @param string|null $id Project id.
+     * @param string|null $slug Project slug.
      * @return \Cake\Http\Response|null Redirects to index.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function deleteConfirm($id = null)
+    public function deleteConfirm($slug = null)
     {
-        $project = $this->Projects->get($id);
+        $project = $this->Projects->findBySlug($slug)->firstOrFail();
         $this->set('project', $project);
     }
 }

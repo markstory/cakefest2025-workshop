@@ -125,7 +125,6 @@
         <?php if (!empty($organization->projects)) : ?>
             <table class="w-full">
                 <tr>
-                    <th class="text-left pb-2"><?= __('Slug') ?></th>
                     <th class="text-left pb-2"><?= __('Name') ?></th>
                     <th class="text-left pb-2"><?= __('Created') ?></th>
                     <th class="text-left pb-2"><?= __('Modified') ?></th>
@@ -133,7 +132,6 @@
                 </tr>
                 <?php foreach ($organization->projects as $project) : ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:py-2 *:px-1">
-                <td class="text-left"><?= h($project->slug) ?></td>
                 <td class="text-left">
                     <?= $this->Html->link(
                         h($project->name),

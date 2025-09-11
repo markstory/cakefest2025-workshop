@@ -17,8 +17,8 @@
     <fieldset>
         <?php
             echo $this->Form->control('organization_id', ['options' => $organizations]);
-            echo $this->Form->control('slug');
             echo $this->Form->control('name');
+
         ?>
     </fieldset>
     <?= $this->Form->button(__('Submit'), ['class' => 'bg-red-800 p-2 text-white rounded-sm']) ?>

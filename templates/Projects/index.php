@@ -4,7 +4,7 @@
  * @var iterable<\App\Model\Entity\Project> $projects
  */
 ?>
-}    <div class="py-3 pb-5 flex justify-between items-center">
+    <div class="py-3 pb-5 flex justify-between items-center">
         <h3 class="font-bold text-xl"><?= __('Projects') ?></h3>
         <?= $this->Html->link( __('New Project'), ['action' => 'add'], ['class' => 'rounded-sm hover:bg-amber-50 p-2']) ?>
     </div>
@@ -22,13 +22,13 @@
                 <?php foreach ($projects as $project): ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:p-2">
                         <td class="text-left">
-                    <?= $this->Html->link(h($project->name), ['action' => 'view', $project->id], ['class' => 'hover:text-red-800']) ?>
+                    <?= $this->Html->link(h($project->name), ['action' => 'view', $project->slug], ['class' => 'hover:text-red-800']) ?>
                 </td>
                         <td class="text-left"><?= h($project->created) ?></td>
                         <td class="text-left"><?= h($project->modified) ?></td>
                     <td class="flex justify-center items-center gap-2">
-                    <?= $this->Html->link(__('Edit'), ['action' => 'edit', $project->id], ['class' => 'hover:text-red-800']) ?>
-                    <?= $this->Html->link(__('Delete'), ['action' => 'deleteConfirm', $project->id], ['class' => 'hover:text-red-800']) ?>
+                    <?= $this->Html->link(__('Edit'), ['action' => 'edit', $project->slug], ['class' => 'hover:text-red-800']) ?>
+                    <?= $this->Html->link(__('Delete'), ['action' => 'deleteConfirm', $project->slug], ['class' => 'hover:text-red-800']) ?>
                 </td>
             </tr>
             <?php endforeach; ?>
