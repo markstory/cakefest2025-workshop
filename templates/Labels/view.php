@@ -36,12 +36,12 @@
     </div>
     <table>
         <tr class="*:pb-2">
-            <th class="text-left pr-2"><?= __('Organization') ?></th>
-            <td><?= $label->hasValue('organization') ? $this->Html->link($label->organization->name, ['controller' => 'Organizations', 'action' => 'view', $label->organization->id], ['class' => 'hover:text-red-800']) : '' ?></td>
-        </tr>
-        <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('Title') ?></th>
             <td><?= h($label->title) ?></td>
+        </tr>
+        <tr class="*:pb-2">
+            <th class="text-left pr-2"><?= __('Organization') ?></th>
+            <td><?= $label->hasValue('organization') ? $this->Html->link($label->organization->name, ['controller' => 'Organizations', 'action' => 'view', $label->organization->id], ['class' => 'hover:text-red-800']) : '' ?></td>
         </tr>
         <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('Color') ?></th>
@@ -63,7 +63,6 @@
         <?php if (!empty($label->issues)) : ?>
             <table class="w-full">
                 <tr>
-                    <th class="text-left pb-2"><?= __('Id') ?></th>
                     <th class="text-left pb-2"><?= __('Title') ?></th>
                     <th class="text-left pb-2"><?= __('Description') ?></th>
                     <th class="text-left pb-2"><?= __('Created') ?></th>
@@ -71,13 +70,18 @@
                 </tr>
                 <?php foreach ($label->issues as $issue) : ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:py-2 *:px-1">
-                    <td ><?= h($issue->id) ?></td>
-                    <td ><?= h($issue->title) ?></td>
-                    <td ><?= h($issue->description) ?></td>
-                    <td ><?= h($issue->created) ?></td>
+                <td class="text-left">
+                    <?= $this->Html->link(
+                        h($issue->title),
+                        ['controller' => 'Issues', 'action' => 'view', $issue->slug],
+                        ['class' => 'hover:text-red-800']
+                    ); ?>
+                </td>
+                <td class="text-left"><?= h($issue->description) ?></td>
+                <td class="text-left"><?= h($issue->created) ?></td>
                     <td class="text-right">
-                        <?= $this->Html->link(__('View'), ['controller' => 'Issues', 'action' => 'view', $issue->id], ['class' => 'hover:text-red-800']) ?>
-                        <?= $this->Html->link(__('Edit'), ['controller' => 'Issues', 'action' => 'edit', $issue->id], ['class' => 'hover:text-red-800']) ?>
+                        <?= $this->Html->link(__('View'), ['controller' => 'Issues', 'action' => 'view', $issue->slug], ['class' => 'hover:text-red-800']) ?>
+                        <?= $this->Html->link(__('Edit'), ['controller' => 'Issues', 'action' => 'edit', $issue->slug], ['class' => 'hover:text-red-800']) ?>
                     </td>
                 </tr>
                 <?php endforeach; ?>
