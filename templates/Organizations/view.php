@@ -66,7 +66,13 @@
                 </tr>
                 <?php foreach ($organization->labels as $label) : ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:py-2 *:px-1">
-                <td class="text-left"><?= h($label->title) ?></td>
+                <td class="text-left">
+                    <?= $this->Html->link(
+                        h($label->title),
+                        ['controller' => 'Labels', 'action' => 'view', $label->slug],
+                        ['class' => 'hover:text-red-800']
+                    ); ?>
+                </td>
                 <td class="text-left"><?= h($label->created) ?></td>
                 <td class="text-left"><?= h($label->modified) ?></td>
                     <td class="text-right">
@@ -96,7 +102,13 @@
                 <td class="text-right"><?= $this->Number->format($organizationMember->id) ?></td>
                 <td class="text-right"><?= $this->Number->format($organizationMember->organization_id) ?></td>
                 <td class="text-right"><?= $this->Number->format($organizationMember->user_id) ?></td>
-                <td class="text-left"><?= h($organizationMember->role) ?></td>
+                <td class="text-left">
+                    <?= $this->Html->link(
+                        h($organizationMember->role),
+                        ['controller' => 'OrganizationMembers', 'action' => 'view', $organizationMember->i],
+                        ['class' => 'hover:text-red-800']
+                    ); ?>
+                </td>
                 <td class="text-left"><?= h($organizationMember->created) ?></td>
                 <td class="text-left"><?= h($organizationMember->modified) ?></td>
                     <td class="text-right">

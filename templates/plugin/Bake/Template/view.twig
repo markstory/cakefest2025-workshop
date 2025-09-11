@@ -157,7 +157,7 @@
         {%~ for field in details.fields %}
             {%~ set columnData = Bake.columnData(field, details.schema) %}
             {%~ set supportsLabel = Bake.enumSupportsLabel(field, details.schema) %}
-            {%~ if field == displayField %}
+            {%~ if field == details.displayField %}
                 <td class="text-left">
                     <?= $this->Html->link(
                         h(${{ otherSingularVar }}->{{ field }}),

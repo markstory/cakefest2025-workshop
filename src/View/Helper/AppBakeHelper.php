@@ -56,6 +56,7 @@ class AppBakeHelper extends Helper
                     $linkField = 'slug';
                 }
                 $associations[$type][$alias]['linkField'] = $linkField;
+                $associations[$type][$alias]['displayField'] = $target->getDisplayField();
             }
         }
 
