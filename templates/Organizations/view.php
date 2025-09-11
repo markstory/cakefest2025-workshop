@@ -36,10 +36,6 @@
     </div>
     <table>
         <tr class="*:pb-2">
-            <th class="text-left pr-2"><?= __('Slug') ?></th>
-            <td><?= h($organization->slug) ?></td>
-        </tr>
-        <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('Name') ?></th>
             <td><?= h($organization->name) ?></td>
         </tr>
@@ -82,6 +78,8 @@
                 </tr>
                 <?php endforeach; ?>
             </table>
+        <?php else : ?>
+            <p class="m-4 p-2 bg-gray-100"><?= __('No labels found.') ?></p>
         <?php endif; ?>
     </div>
     <div class="mt-5">
@@ -89,8 +87,6 @@
         <?php if (!empty($organization->organization_members)) : ?>
             <table class="w-full">
                 <tr>
-                    <th class="text-left pb-2"><?= __('Id') ?></th>
-                    <th class="text-left pb-2"><?= __('Organization Id') ?></th>
                     <th class="text-left pb-2"><?= __('User Id') ?></th>
                     <th class="text-left pb-2"><?= __('Role') ?></th>
                     <th class="text-left pb-2"><?= __('Created') ?></th>
@@ -99,25 +95,19 @@
                 </tr>
                 <?php foreach ($organization->organization_members as $organizationMember) : ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:py-2 *:px-1">
-                <td class="text-right"><?= $this->Number->format($organizationMember->id) ?></td>
-                <td class="text-right"><?= $this->Number->format($organizationMember->organization_id) ?></td>
                 <td class="text-right"><?= $this->Number->format($organizationMember->user_id) ?></td>
-                <td class="text-left">
-                    <?= $this->Html->link(
-                        h($organizationMember->role),
-                        ['controller' => 'OrganizationMembers', 'action' => 'view', $organizationMember->i],
-                        ['class' => 'hover:text-red-800']
-                    ); ?>
-                </td>
+                <td class="text-center"><?= $organizationMember->role === null ? '' : h($organizationMember->role->label()) ?></td>
                 <td class="text-left"><?= h($organizationMember->created) ?></td>
                 <td class="text-left"><?= h($organizationMember->modified) ?></td>
                     <td class="text-right">
-                        <?= $this->Html->link(__('View'), ['controller' => 'OrganizationMembers', 'action' => 'view', $organizationMember->i], ['class' => 'hover:text-red-800']) ?>
-                        <?= $this->Html->link(__('Edit'), ['controller' => 'OrganizationMembers', 'action' => 'edit', $organizationMember->i], ['class' => 'hover:text-red-800']) ?>
+                        <?= $this->Html->link(__('View'), ['controller' => 'OrganizationMembers', 'action' => 'view', $organizationMember->id], ['class' => 'hover:text-red-800']) ?>
+                        <?= $this->Html->link(__('Edit'), ['controller' => 'OrganizationMembers', 'action' => 'edit', $organizationMember->id], ['class' => 'hover:text-red-800']) ?>
                     </td>
                 </tr>
                 <?php endforeach; ?>
             </table>
+        <?php else : ?>
+            <p class="m-4 p-2 bg-gray-100"><?= __('No organization members found.') ?></p>
         <?php endif; ?>
     </div>
     <div class="mt-5">
@@ -148,6 +138,8 @@
                 </tr>
                 <?php endforeach; ?>
             </table>
+        <?php else : ?>
+            <p class="m-4 p-2 bg-gray-100"><?= __('No projects found.') ?></p>
         <?php endif; ?>
     </div>
 </div>

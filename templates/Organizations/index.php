@@ -21,7 +21,7 @@
             <tbody>
                 <?php foreach ($organizations as $organization): ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:p-2">
-                        <td class="text-left">
+                    <td class="text-left">
                     <?= $this->Html->link(h($organization->name), ['action' => 'view', $organization->slug], ['class' => 'hover:text-red-800']) ?>
                 </td>
                         <td class="text-left"><?= h($organization->created) ?></td>

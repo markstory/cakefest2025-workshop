@@ -37,7 +37,7 @@
     <table>
         <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('Organization') ?></th>
-            <td><?= $project->hasValue('organization') ? $this->Html->link($project->organization->name, ['controller' => 'Organizations', 'action' => 'view', $project->organization->id], ['class' => 'hover:text-red-800']) : '' ?></td>
+            <td><?= $project->hasValue('organization') ? $this->Html->link($project->organization->name, ['controller' => 'Organizations', 'action' => 'view', $project->organization->slug], ['class' => 'hover:text-red-800']) : '' ?></td>
         </tr>
         <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('Slug') ?></th>
@@ -86,6 +86,8 @@
                 </tr>
                 <?php endforeach; ?>
             </table>
+        <?php else : ?>
+            <p class="m-4 p-2 bg-gray-100"><?= __('No issues found.') ?></p>
         <?php endif; ?>
     </div>
 </div>
