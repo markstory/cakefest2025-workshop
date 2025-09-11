@@ -24,12 +24,8 @@
 {% set fields = AppBake.templateIndexData(modelObject, indexColumns, ['binary', 'text']) %}
 {% set hasSlug = schema.hasColumn('slug') %}
 {% set actions = ['view', 'edit', 'delete'] %}
-{% if "title" in fields %}
-    {%- set viewField = 'title' %}
-    {%- set actions = ['edit', 'delete'] %}
-{% elseif "name" in fields %}
-    {%- set viewField = 'name' %}}
-    {%- set actions = ['edit', 'delete'] %}
+{% if displayField != primaryKey[0] and displayField in fields %}
+    {%~ set actions = ['edit', 'delete'] %}
 {% endif %}
 {% if hasSlug %}
     {%~ set linkField = 'slug' %}
@@ -71,10 +67,10 @@
                 {%~ endif %}
             {%~ endfor %}
         {%~ endif %}
-        {%~ if isKey is not same as(true) %}
+        {%~ if not isKey %}
             {%~ set columnData = Bake.columnData(field, schema) %}
             {%~ set supportsLabel = Bake.enumSupportsLabel(field, schema) %}
-            {%~ if field == viewField %}
+            {%~ if field == displayField %}
                 <td class="text-left">
                     <?= $this->Html->link(h(${{ singularVar }}->{{ field }}), ['action' => 'view', ${{ singularVar }}->{{ linkField }}], ['class' => 'hover:text-red-800']) ?>
                 </td>

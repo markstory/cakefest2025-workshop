@@ -32,7 +32,9 @@
     public function edit({% if hasSlug %}$slug = null{% else %}$id = null{% endif %})
     {
 {% if hasSlug %}
-        ${{ singularName }} = $this->{{ currentModelName }}->findBySlug($slug, contain: {{ Bake.exportArray(belongsToMany)|raw }})->firstOrFail();
+        ${{ singularName }} = $this->{{ currentModelName }}->findBySlug($slug)
+            ->contain({{ Bake.exportArray(belongsToMany)|raw }})
+            ->firstOrFail();
 {% else %}
         ${{ singularName }} = $this->{{ currentModelName }}->get($id, contain: {{ Bake.exportArray(belongsToMany)|raw }});
 {% endif %}

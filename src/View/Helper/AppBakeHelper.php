@@ -49,6 +49,13 @@ class AppBakeHelper extends Helper
                         ?? $target->bakeConfig('index', 'fields');
                     $associations[$type][$alias]['fields'] = $relatedFields;
                 }
+                $schema = $target->getSchema();
+                $associations[$type][$alias]['schema'] = $schema;
+                $linkField = $target->getPrimaryKey()[0];
+                if ($schema->hasColumn('slug')) {
+                    $linkField = 'slug';
+                }
+                $associations[$type][$alias]['linkField'] = $linkField;
             }
         }
 
