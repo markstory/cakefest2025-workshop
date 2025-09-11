@@ -67,7 +67,7 @@
                 {%~ endif %}
             {%~ endfor %}
         {%~ endif %}
-        {%~ if not isKey  %}
+        {%~ if not isKey %}
             {%~ set columnData = Bake.columnData(field, schema) %}
             {%~ set supportsLabel = Bake.enumSupportsLabel(field, schema) %}
             {%~ if field == displayField %}

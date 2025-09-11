@@ -37,7 +37,7 @@ class AppBakeHelper extends Helper
                 }
                 $schema = $target->getSchema();
                 $associations[$type][$alias]['schema'] = $schema;
-                $linkField = $target->getPrimaryKey()[0];
+                $linkField = $target->getPrimaryKey();
                 if ($schema->hasColumn('slug')) {
                     $linkField = 'slug';
                 }
