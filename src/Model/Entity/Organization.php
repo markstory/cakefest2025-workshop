@@ -12,7 +12,7 @@ use Cake\ORM\Entity;
  * @property string $slug
  * @property string|null $name
  * @property \Cake\I18n\DateTime|null $created
- * @property \Cake\I18n\DateTime|null $updated
+ * @property \Cake\I18n\DateTime|null $modified
  *
  * @property \App\Model\Entity\Label[] $labels
  * @property \App\Model\Entity\OrganizationMember[] $organization_members
@@ -33,7 +33,7 @@ class Organization extends Entity
         'slug' => true,
         'name' => true,
         'created' => true,
-        'updated' => true,
+        'modified' => true,
         'labels' => true,
         'organization_members' => true,
         'projects' => true,

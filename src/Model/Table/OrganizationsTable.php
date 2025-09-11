@@ -44,10 +44,15 @@ class OrganizationsTable extends Table
         parent::initialize($config);
 
         $this->setTable('organizations');
+
         $this->setDisplayField('name');
+
         $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
+        $this->addBehavior('Sluggable', [
+            'label' => ['name'],
+        ]);
 
         $this->hasMany('Labels', [
             'foreignKey' => 'organization_id',
@@ -70,7 +75,6 @@ class OrganizationsTable extends Table
     {
         $validator
             ->scalar('slug')
-            ->requirePresence('slug', 'create')
             ->notEmptyString('slug')
             ->add('slug', 'unique', ['rule' => 'validateUnique', 'provider' => 'table']);
 
@@ -93,5 +97,28 @@ class OrganizationsTable extends Table
         $rules->add($rules->isUnique(['slug']), ['errorField' => 'slug']);
 
         return $rules;
+    }
+
+    /**
+     * Returns the configuration for this table.
+     *
+     * @param string $template The view name being generated.
+     * @param string $key The config key to get.
+     * @return mixed
+     */
+    public function bakeConfig(string $template, string $key): mixed
+    {
+        if ($template === 'view') {
+            if ($key === 'fields') {
+                return ['slug', 'name', 'created', 'modified'];
+            }
+        }
+        if ($template === 'index') {
+            if ($key === 'fields') {
+                return ['slug', 'name', 'created', 'modified'];
+            }
+        }
+
+        return null;
     }
 }
