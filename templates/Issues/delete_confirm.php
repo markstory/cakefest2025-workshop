@@ -7,7 +7,7 @@ declare(strict_types=1);
  * @var \Cake\View\View $this
  */
 echo $this->element('components/confirm-dialog', [
-    'target' => ['action' => 'delete', $issue->id],
+    'target' => ['action' => 'delete', $issue->slug],
     'title' => 'Are you sure?',
     'description' => 'This will also delete dependent records if they exist.',
 ]);

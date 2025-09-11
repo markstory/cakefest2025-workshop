@@ -15,9 +15,9 @@
         'id' => 'issue-view-action-menu',
         'label' => __('Actions'),
         'content' => function () use ($issue): void {
-            echo $this->Form->postLink(
+            echo $this->Html->link(
                 __('Delete'),
-                ['action' => 'delete', $issue->id],
+                ['action' => 'deleteConfirm', $issue->slug],
                 [
                     'confirm' => __('Are you sure you want to delete # {0}?', $issue->id),
                     'class' => 'p-2 hover:text-red-800', 'role' => 'menuitem',
@@ -33,9 +33,9 @@
         <?php
             echo $this->Form->control('project_id', ['options' => $projects]);
             echo $this->Form->control('assigned_user_id');
-            echo $this->Form->control('slug');
             echo $this->Form->control('title');
             echo $this->Form->control('description');
+
             echo $this->Form->control('labels._ids', ['options' => $labels]);
         ?>
     </fieldset>

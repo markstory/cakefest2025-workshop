@@ -45,10 +45,15 @@ class IssuesTable extends Table
         parent::initialize($config);
 
         $this->setTable('issues');
+
         $this->setDisplayField('title');
+
         $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
+        $this->addBehavior('Sluggable', [
+            'label' => ['title'],
+        ]);
 
         $this->belongsTo('Projects', [
             'foreignKey' => 'project_id',
@@ -85,7 +90,6 @@ class IssuesTable extends Table
 
         $validator
             ->scalar('slug')
-            ->requirePresence('slug', 'create')
             ->notEmptyString('slug');
 
         $validator
@@ -139,7 +143,6 @@ class IssuesTable extends Table
             }
             if ($key === 'relatedFields') {
                 return [
-                    'id',
                     'title',
                     'description',
                     'created',

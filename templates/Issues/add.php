@@ -19,9 +19,9 @@
         <?php
             echo $this->Form->control('project_id', ['options' => $projects]);
             echo $this->Form->control('assigned_user_id');
-            echo $this->Form->control('slug');
             echo $this->Form->control('title');
             echo $this->Form->control('description');
+
             echo $this->Form->control('labels._ids', ['options' => $labels]);
         ?>
     </fieldset>

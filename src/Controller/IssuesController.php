@@ -27,16 +27,17 @@ class IssuesController extends AppController
     /**
      * View method
      *
-     * @param string|null $id Issue id.
+     * @param string|null $slug Issue slug.
      * @return \Cake\Http\Response|null|void Renders view
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function view($id = null)
+    public function view($slug = null)
     {
-        $issue = $this->Issues->get($id, contain: ['Projects', 'Labels', 'IssueActivities', 'IssueComments']);
+        $issue = $this->Issues->findBySlug($slug)
+            ->contain(['Projects', 'Labels', 'IssueActivities', 'IssueComments'])
+            ->firstOrFail();
         $this->set(compact('issue'));
     }
-
     /**
      * Add method
      *
@@ -62,13 +63,15 @@ class IssuesController extends AppController
     /**
      * Edit method
      *
-     * @param string|null $id Issue id.
+     * @param string|null $slug Issue slug.
      * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function edit($id = null)
+    public function edit($slug = null)
     {
-        $issue = $this->Issues->get($id, contain: ['Labels']);
+        $issue = $this->Issues->findBySlug($slug)
+            ->contain(['Labels'])
+            ->firstOrFail();
         if ($this->request->is(['patch', 'post', 'put'])) {
             $issue = $this->Issues->patchEntity($issue, $this->request->getData());
             if ($this->Issues->save($issue)) {
@@ -82,18 +85,17 @@ class IssuesController extends AppController
         $labels = $this->Issues->Labels->find('list', limit: 200)->all();
         $this->set(compact('issue', 'projects', 'labels'));
     }
-
     /**
      * Delete method
      *
-     * @param string|null $id Issue id.
+     * @param string|null $slug Issue slug.
      * @return \Cake\Http\Response|null Redirects to index.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function delete($id = null)
+    public function delete($slug = null)
     {
         $this->request->allowMethod(['post', 'delete']);
-        $issue = $this->Issues->get($id);
+        $issue = $this->Issues->findBySlug($slug)->firstOrFail();
         if ($this->Issues->delete($issue)) {
             $this->Flash->success(__('The issue has been deleted.'));
         } else {
@@ -106,13 +108,13 @@ class IssuesController extends AppController
     /**
      * Delete confirm method
      *
-     * @param string|null $id Issue id.
+     * @param string|null $slug Issue slug.
      * @return \Cake\Http\Response|null Redirects to index.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function deleteConfirm($id = null)
+    public function deleteConfirm($slug = null)
     {
-        $issue = $this->Issues->get($id);
+        $issue = $this->Issues->findBySlug($slug)->firstOrFail();
         $this->set('issue', $issue);
     }
 }

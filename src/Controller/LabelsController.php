@@ -33,10 +33,11 @@ class LabelsController extends AppController
      */
     public function view($slug = null)
     {
-        $label = $this->Labels->findBySlug($slug, contain: ['Organizations', 'Issues'])->firstOrFail();
+        $label = $this->Labels->findBySlug($slug)
+            ->contain(['Organizations', 'Issues'])
+            ->firstOrFail();
         $this->set(compact('label'));
     }
-
     /**
      * Add method
      *
@@ -68,7 +69,9 @@ class LabelsController extends AppController
      */
     public function edit($slug = null)
     {
-        $label = $this->Labels->findBySlug($slug, contain: ['Issues'])->firstOrFail();
+        $label = $this->Labels->findBySlug($slug)
+            ->contain(['Issues'])
+            ->firstOrFail();
         if ($this->request->is(['patch', 'post', 'put'])) {
             $label = $this->Labels->patchEntity($label, $this->request->getData());
             if ($this->Labels->save($label)) {
@@ -82,7 +85,6 @@ class LabelsController extends AppController
         $issues = $this->Labels->Issues->find('list', limit: 200)->all();
         $this->set(compact('label', 'organizations', 'issues'));
     }
-
     /**
      * Delete method
      *
