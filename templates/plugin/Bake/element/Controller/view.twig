@@ -33,7 +33,9 @@
     public function view({% if hasSlug %}$slug = null{% else %}$id = null{% endif %})
     {
 {% if hasSlug %}
-        ${{ singularName }} = $this->{{ currentModelName }}->findBySlug($slug, contain: {{ Bake.exportArray(allAssociations)|raw }})->firstOrFail();
+        ${{ singularName }} = $this->{{ currentModelName }}->findBySlug($slug)
+            ->contain({{ Bake.exportArray(allAssociations)|raw }})
+            ->firstOrFail();
 {% else %}
         ${{ singularName }} = $this->{{ currentModelName }}->get($id, contain: {{ Bake.exportArray(allAssociations)|raw }});
 {% endif %}
