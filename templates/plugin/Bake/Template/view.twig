@@ -159,7 +159,11 @@
             {%~ set supportsLabel = Bake.enumSupportsLabel(field, details.schema) %}
             {%~ if field == displayField %}
                 <td class="text-left">
-                    <?= $this->Html->link(h(${{ otherSingularVar }}->{{ field }}), ['action' => 'view', ${{ otherSingularVar }}->{{ details.linkField }}], ['class' => 'hover:text-red-800']) ?>
+                    <?= $this->Html->link(
+                        h(${{ otherSingularVar }}->{{ field }}),
+                        ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ otherSingularVar }}->{{ details.linkField }}],
+                        ['class' => 'hover:text-red-800']
+                    ); ?>
                 </td>
             {%~ elseif columnData.type starts with 'enum-' %}
                 <td class="text-center"><?= ${{ otherSingularVar }}->{{ field }} === null ? '' : h(${{ otherSingularVar }}->{{ field }}->{% if supportsLabel %}label(){% else %}value{% endif %}) ?></td>
