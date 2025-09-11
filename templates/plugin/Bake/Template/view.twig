@@ -72,7 +72,7 @@
         {%~ set details = associationFields[field] %}
         <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('{{ details.property|humanize }}') ?></th>
-            <td><?= ${{ singularVar }}->hasValue('{{ details.property }}') ? $this->Html->link(${{ singularVar }}->{{ details.property }}->{{ details.displayField }}, ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ singularVar }}->{{ details.property }}->{{ details.primaryKey[0] }}], ['class' => 'hover:text-red-800']) : '' ?></td>
+            <td><?= ${{ singularVar }}->hasValue('{{ details.property }}') ? $this->Html->link(${{ singularVar }}->{{ details.property }}->{{ details.displayField }}, ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ singularVar }}->{{ details.property }}->{{ details.linkField }}], ['class' => 'hover:text-red-800']) : '' ?></td>
         </tr>
     {%~ endif %}
     {%~ if associations.HasOne %}
@@ -185,6 +185,8 @@
                 </tr>
                 <?php endforeach; ?>
             </table>
+        <?php else : ?>
+            <p class="m-4 p-2 bg-gray-100"><?= __('No {{ otherPluralHumanName|lower }} found.') ?></p>
         <?php endif; ?>
     </div>
     {%~ endif %}

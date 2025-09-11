@@ -25,20 +25,6 @@ class AppBakeHelper extends Helper
         // TODO define enums?
         $fields = $table->bakeConfig('view', 'fields');
 
-        $immediateAssociations = $associations['BelongsTo'];
-        $associationFields = collection($fields)
-            ->map(function ($field) use ($immediateAssociations) {
-                foreach ($immediateAssociations as $details) {
-                    if ($field === $details['foreignKey']) {
-                        return [$field => $details];
-                    }
-                }
-            })
-            ->filter()
-            ->reduce(function ($fields, $value) {
-                return $fields + $value;
-            }, []);
-
         $associationCollection = $table->associations();
         foreach ($associations as $type => $details) {
             foreach ($details as $alias => $info) {
@@ -59,6 +45,13 @@ class AppBakeHelper extends Helper
                 $associations[$type][$alias]['displayField'] = $target->getDisplayField();
             }
         }
+
+        $associationFields = collection($associations['BelongsTo'])
+            ->map(function ($assoc) {
+                return [$assoc['foreignKey'] => $assoc];
+            })->reduce(function ($fields, $value) {
+                return $fields + $value;
+            }, []);
 
         return [
             'fields' => $fields,
