@@ -43,8 +43,10 @@ class OrganizationMembersTable extends Table
         parent::initialize($config);
 
         $this->setTable('organization_members');
-        $this->setDisplayField('role');
+
         $this->setPrimaryKey('id');
+
+        $this->getSchema()->setColumnType('role', \Cake\Database\Type\EnumType::from(\App\Model\Enum\OrganizationMemberRole::class));
 
         $this->addBehavior('Timestamp');
 
@@ -75,7 +77,6 @@ class OrganizationMembersTable extends Table
             ->notEmptyString('user_id');
 
         $validator
-            ->scalar('role')
             ->notEmptyString('role');
 
         return $validator;
@@ -95,5 +96,31 @@ class OrganizationMembersTable extends Table
         $rules->add($rules->existsIn(['user_id'], 'Users'), ['errorField' => 'user_id']);
 
         return $rules;
+    }
+
+    /**
+     * Returns the configuration for this table.
+     *
+     * @param string $template The view name being generated.
+     * @param string $key The config key to get.
+     * @return mixed
+     */
+    public function bakeConfig(string $template, string $key): mixed
+    {
+        if ($template === 'view') {
+            if ($key === 'fields') {
+                return ['user_id', 'role', 'created', 'modified'];
+            }
+            if ($key === 'relatedFields') {
+                return ['user_id', 'role', 'created', 'modified'];
+            }
+        }
+        if ($template === 'index') {
+            if ($key === 'fields') {
+                return ['organization_id', 'user_id', 'role', 'created', 'modified'];
+            }
+        }
+
+        return null;
     }
 }

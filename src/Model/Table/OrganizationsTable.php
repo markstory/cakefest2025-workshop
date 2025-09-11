@@ -110,12 +110,12 @@ class OrganizationsTable extends Table
     {
         if ($template === 'view') {
             if ($key === 'fields') {
-                return ['slug', 'name', 'created', 'modified'];
+                return ['name', 'created', 'modified'];
             }
         }
         if ($template === 'index') {
             if ($key === 'fields') {
-                return ['slug', 'name', 'created', 'modified'];
+                return ['name', 'created', 'modified'];
             }
         }
 
