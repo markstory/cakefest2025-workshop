@@ -107,8 +107,8 @@ class Initial extends BaseMigration
                         'project_id',
                         'slug',
                     ])
-                    ->setName('sqlite_autoindex_issues_1')
-                    ->setType('unique')
+                    ->setName('issues_project_id_idx')
+                    ->setType('unique'),
             )
             ->create();
 
@@ -194,7 +194,7 @@ class Initial extends BaseMigration
                         'organization_id',
                         'user_id',
                     ])
-                    ->setName('sqlite_autoindex_organization_members_1')
+                    ->setName('organization_members_uniq')
                     ->setType('unique')
             )
             ->create();
@@ -222,7 +222,7 @@ class Initial extends BaseMigration
             ])
             ->addIndex(
                 $this->index('slug')
-                    ->setName('sqlite_autoindex_organizations_1')
+                    ->setName('organizations_slug_uniq_idx')
                     ->setType('unique')
             )
             ->create();
@@ -258,7 +258,7 @@ class Initial extends BaseMigration
                         'organization_id',
                         'slug',
                     ])
-                    ->setName('sqlite_autoindex_projects_1')
+                    ->setName('projects_organization_id_idx')
                     ->setType('unique')
             )
             ->create();
@@ -301,7 +301,7 @@ class Initial extends BaseMigration
             ])
             ->addIndex(
                 $this->index('email')
-                    ->setName('sqlite_autoindex_users_1')
+                    ->setName('users_email_uniq_idx')
                     ->setType('unique')
             )
             ->create();

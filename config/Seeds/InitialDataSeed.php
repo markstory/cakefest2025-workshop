@@ -76,6 +76,7 @@ class InitialDataSeed extends BaseSeed
             [
                 'organization_id' => 1,
                 'slug' => 'design',
+                'title' => 'Design',
                 'color' => 'red',
                 'created' => $now,
                 'modified' => $now,
@@ -83,6 +84,7 @@ class InitialDataSeed extends BaseSeed
             [
                 'organization_id' => 1,
                 'slug' => 'website',
+                'title' => 'Website',
                 'color' => 'blue',
                 'created' => $now,
                 'modified' => $now,
@@ -96,14 +98,14 @@ class InitialDataSeed extends BaseSeed
             [
                 'organization_id' => 1,
                 'slug' => 'website-redesign',
-                'title' => 'Website Redesign',
+                'name' => 'Website Redesign',
                 'created' => $now,
                 'modified' => $now,
             ],
             [
                 'organization_id' => 1,
                 'slug' => 'mobile-app',
-                'title' => 'Mobile App',
+                'name' => 'Mobile App',
                 'created' => $now,
                 'modified' => $now,
             ],
