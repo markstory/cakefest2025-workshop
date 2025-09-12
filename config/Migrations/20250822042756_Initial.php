@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use Migrations\BaseMigration;
+use Migrations\Db\Table\Index;
 
 class Initial extends BaseMigration
 {
@@ -354,6 +355,11 @@ class Initial extends BaseMigration
                     ->setOnDelete('CASCADE')
                     ->setOnUpdate('NO_ACTION')
                     ->setName('label_id_1_fk')
+            )
+            ->addIndex(
+                $this->index(['issue_id', 'label_id'])
+                    ->setName('issues_labels_uniq')
+                    ->setType(Index::UNIQUE)
             )
             ->update();
 
