@@ -15,9 +15,14 @@
 #}
 {% set hasSlug = schema.hasColumn('slug') %}
 {% set fields = Bake.filterFields(fields, schema, modelObject) %}
+{% set linkField = hasSlug ? 'slug' : primaryKey[0] %}
 <div class="flex justify-between">
     <div class="flex gap-2 mb-3">
+{% if 'add' in action %}
         <?= $this->Html->link('< ', ['action' => 'index'], ['class' => 'text-xl hover:text-red-800', 'title' => __('List {{ pluralHumanName }}')]) ?>
+{% else %}
+        <?= $this->Html->link('< ', ['action' => 'view', ${{ singularVar }}->{{ linkField }}], ['class' => 'text-xl hover:text-red-800', 'title' => __('View {{ pluralHumanName }}')]) ?>
+{% endif %}
         <h3 class="font-bold text-xl"><?= __('{{ action|humanize }} {{ singularHumanName }}') ?></h3>
     </div>
 {% if 'add' not in action %}
@@ -27,11 +32,7 @@
         'content' => function () use (${{ singularVar }}): void {
             echo $this->Html->link(
                 __('Delete'),
-{% if hasSlug %}
-                ['action' => 'deleteConfirm', ${{ singularVar }}->slug],
-{% else %}
-                ['action' => 'deleteConfirm', ${{ singularVar }}->{{ primaryKey[0] }}],
-{% endif %}
+                ['action' => 'deleteConfirm', ${{ singularVar }}->{{ linkField }}],
                 [
                     'confirm' => __('Are you sure you want to delete # {0}?', ${{ singularVar }}->{{ primaryKey[0] }}),
                     'class' => 'p-2 hover:text-red-800', 'role' => 'menuitem',
