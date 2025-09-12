@@ -25,6 +25,53 @@ class AppBakeHelper extends Helper
         // TODO define enums?
         $fields = $table->bakeConfig('view', 'fields');
 
+        $associations = $this->enrichAssociations($table, $associations);
+
+        $associationFields = collection($associations['BelongsTo'])
+            ->map(function ($assoc) {
+                return [$assoc['foreignKey'] => $assoc];
+            })->reduce(function ($fields, $value) {
+                return $fields + $value;
+            }, []);
+
+        return [
+            'fields' => $fields,
+            'displayAssociations' => $table->bakeConfig('view', 'displayAssociations'),
+            'associationFields' => $associationFields,
+            'associations' => $associations,
+        ];
+    }
+
+    public function templateIndexData(Table $table, int $takeFields, array $filterTypes = ['binary'], array $associations = []): array
+    {
+        /** @var \Cake\Database\Schema\TableSchema $schema */
+        $schema = $table->getSchema();
+        $indexFields = $table->bakeConfig('index', 'fields') ?? $schema->columns();
+        $fields = collection($indexFields)
+            ->filter(function ($field) use ($schema, $filterTypes) {
+                return !in_array($schema->getColumnType($field), $filterTypes);
+            });
+
+        $associations = $this->enrichAssociations($table, $associations);
+
+        if (isset($table) && $table->hasBehavior('Tree')) {
+            $fields = $fields->reject(function ($field) {
+                return $field === 'lft' || $field === 'rght';
+            });
+        }
+
+        if (!empty($takeFields)) {
+            $fields = $fields->take((int)$takeFields);
+        }
+
+        return [
+            'fields' => $fields->toArray(),
+            'associations' => $associations,
+        ];
+    }
+
+    protected function enrichAssociations(Table $table, array $associations): array
+    {
         $associationCollection = $table->associations();
         foreach ($associations as $type => $details) {
             foreach ($details as $alias => $info) {
@@ -46,42 +93,7 @@ class AppBakeHelper extends Helper
             }
         }
 
-        $associationFields = collection($associations['BelongsTo'])
-            ->map(function ($assoc) {
-                return [$assoc['foreignKey'] => $assoc];
-            })->reduce(function ($fields, $value) {
-                return $fields + $value;
-            }, []);
-
-        return [
-            'fields' => $fields,
-            'displayAssociations' => $table->bakeConfig('view', 'displayAssociations'),
-            'associationFields' => $associationFields,
-            'associations' => $associations,
-        ];
-    }
-
-    public function templateIndexData(Table $table, int $takeFields, array $filterTypes = ['binary']): array
-    {
-        /** @var \Cake\Database\Schema\TableSchema $schema */
-        $schema = $table->getSchema();
-        $indexFields = $table->bakeConfig('index', 'fields') ?? $schema->columns();
-        $fields = collection($indexFields)
-            ->filter(function ($field) use ($schema, $filterTypes) {
-                return !in_array($schema->getColumnType($field), $filterTypes);
-            });
-
-        if (isset($table) && $table->hasBehavior('Tree')) {
-            $fields = $fields->reject(function ($field) {
-                return $field === 'lft' || $field === 'rght';
-            });
-        }
-
-        if (!empty($takeFields)) {
-            $fields = $fields->take((int)$takeFields);
-        }
-
-        return $fields->toArray();
+        return $associations;
     }
 
     /**

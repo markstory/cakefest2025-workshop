@@ -21,10 +21,10 @@
 ?>
 {% set AppBake = _view.loadHelper('AppBake') %}
 {% set done = [] %}
-{% set fields = AppBake.templateIndexData(modelObject, indexColumns, ['binary', 'text']) %}
+{% set viewData = AppBake.templateIndexData(modelObject, indexColumns, ['binary', 'text'], associations) %}
 {% set hasSlug = schema.hasColumn('slug') %}
 {% set actions = ['view', 'edit', 'delete'] %}
-{% if displayField != primaryKey[0] and displayField in fields %}
+{% if displayField != primaryKey[0] and displayField in viewData.fields %}
     {%~ set actions = ['edit', 'delete'] %}
 {% endif %}
 {% if hasSlug %}
@@ -41,7 +41,7 @@
         <table class="w-full">
             <thead>
                 <tr class="*:p-2 text-left">
-{% for field in fields %}
+{% for field in viewData.fields %}
     {%~ if field not in skipFields %}
                     <th><?= $this->Paginator->sort('{{ field }}') ?></th>
     {%~ endif %}
@@ -52,18 +52,22 @@
             <tbody>
                 <?php foreach (${{ pluralVar }} as ${{ singularVar }}): ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:p-2">
-{% for field in fields %}
+{% for field in viewData.fields %}
     {% if field not in skipFields %}
         {%~ set isKey = false %}
-        {%~ if associations.BelongsTo is defined %}
-            {%~ for alias, details in associations.BelongsTo %}
+        {%~ if viewData.associations.BelongsTo is defined %}
+            {%~ for alias, details in viewData.associations.BelongsTo %}
                 {%~ if field == details.foreignKey %}
                     {%~ set isKey = true %}
-                <td class="text-left">
-                <?= ${{ singularVar }}->hasValue('{{ details.property }}')
-                    ? $this->Html->link(${{ singularVar }}->{{ details.property }}->{{ details.displayField }}, ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ singularVar }}->{{ details.property }}->{{ details.primaryKey[0] }}], ['class' => 'hover:text-red-800'])
-                    : ''
-                ?></td>
+                    <td class="text-left">
+                    <?php if (${{ singularVar }}->hasValue('{{ details.property }}')) : ?>
+                        <?= $this->Html->link(
+                            ${{ singularVar }}->{{ details.property }}->{{ details.displayField }},
+                            ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ singularVar }}->{{ details.property }}->{{ details.linkField }}],
+                            ['class' => 'hover:text-red-800']
+                        ); ?>
+                    <?php endif ?>
+                    </td>
                 {%~ endif %}
             {%~ endfor %}
         {%~ endif %}

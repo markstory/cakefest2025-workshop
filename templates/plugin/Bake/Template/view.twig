@@ -72,7 +72,15 @@
         {%~ set details = associationFields[field] %}
         <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('{{ details.property|humanize }}') ?></th>
-            <td><?= ${{ singularVar }}->hasValue('{{ details.property }}') ? $this->Html->link(${{ singularVar }}->{{ details.property }}->{{ details.displayField }}, ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ singularVar }}->{{ details.property }}->{{ details.linkField }}], ['class' => 'hover:text-red-800']) : '' ?></td>
+            <td>
+            <?php if (${{ singularVar }}->hasValue('{{ details.property }}')): ?>
+                <?= $this->Html->link(
+                    ${{ singularVar }}->{{ details.property }}->{{ details.displayField }},
+                    ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ singularVar }}->{{ details.property }}->{{ details.linkField }}],
+                    ['class' => 'hover:text-red-800']
+                ); ?>
+            <?php endif; ?>
+            </td>
         </tr>
     {%~ endif %}
     {%~ if associations.HasOne %}
@@ -158,23 +166,23 @@
             {%~ set columnData = Bake.columnData(field, details.schema) %}
             {%~ set supportsLabel = Bake.enumSupportsLabel(field, details.schema) %}
             {%~ if field == details.displayField %}
-                <td class="text-left">
-                    <?= $this->Html->link(
-                        h(${{ otherSingularVar }}->{{ field }}),
-                        ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ otherSingularVar }}->{{ details.linkField }}],
-                        ['class' => 'hover:text-red-800']
-                    ); ?>
-                </td>
+                    <td class="text-left">
+                        <?= $this->Html->link(
+                            h(${{ otherSingularVar }}->{{ field }}),
+                            ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ otherSingularVar }}->{{ details.linkField }}],
+                            ['class' => 'hover:text-red-800']
+                        ); ?>
+                    </td>
             {%~ elseif columnData.type starts with 'enum-' %}
-                <td class="text-center"><?= ${{ otherSingularVar }}->{{ field }} === null ? '' : h(${{ otherSingularVar }}->{{ field }}->{% if supportsLabel %}label(){% else %}value{% endif %}) ?></td>
+                    <td class="text-center"><?= ${{ otherSingularVar }}->{{ field }} === null ? '' : h(${{ otherSingularVar }}->{{ field }}->{% if supportsLabel %}label(){% else %}value{% endif %}) ?></td>
             {%~ elseif columnData.type == 'boolean' %}
-                <td class="text-right"><?= h(${{ otherSingularVar }}->{{ field }} ? '✔' : '✖') ?></td>
+                    <td class="text-right"><?= h(${{ otherSingularVar }}->{{ field }} ? '✔' : '✖') ?></td>
             {%~ elseif columnData.type not in ['integer', 'float', 'decimal', 'biginteger', 'smallinteger', 'tinyinteger'] %}
-                <td class="text-left"><?= h(${{ otherSingularVar }}->{{ field }}) ?></td>
+                    <td class="text-left"><?= h(${{ otherSingularVar }}->{{ field }}) ?></td>
             {%~ elseif columnData.null %}
-                <td class="text-right"><?= ${{ otherSingularVar }}->{{ field }} === null ? '' : $this->Number->format(${{ otherSingularVar }}->{{ field }}) ?></td>
+                    <td class="text-right"><?= ${{ otherSingularVar }}->{{ field }} === null ? '' : $this->Number->format(${{ otherSingularVar }}->{{ field }}) ?></td>
             {%~ else %}
-                <td class="text-right"><?= $this->Number->format(${{ otherSingularVar }}->{{ field }}) ?></td>
+                    <td class="text-right"><?= $this->Number->format(${{ otherSingularVar }}->{{ field }}) ?></td>
             {%~ endif %}
         {%~ endfor %}
         {%~ set otherPk = '$' ~ otherSingularVar ~ '->' ~ details.linkField %}
