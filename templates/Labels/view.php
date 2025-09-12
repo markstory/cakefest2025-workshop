@@ -41,7 +41,15 @@
         </tr>
         <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('Organization') ?></th>
-            <td><?= $label->hasValue('organization') ? $this->Html->link($label->organization->name, ['controller' => 'Organizations', 'action' => 'view', $label->organization->id], ['class' => 'hover:text-red-800']) : '' ?></td>
+            <td>
+            <?php if ($label->hasValue('organization')): ?>
+                <?= $this->Html->link(
+                    $label->organization->name,
+                    ['controller' => 'Organizations', 'action' => 'view', $label->organization->slug],
+                    ['class' => 'hover:text-red-800']
+                ); ?>
+            <?php endif; ?>
+            </td>
         </tr>
         <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('Color') ?></th>
@@ -70,15 +78,15 @@
                 </tr>
                 <?php foreach ($label->issues as $issue) : ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:py-2 *:px-1">
-                <td class="text-left">
-                    <?= $this->Html->link(
-                        h($issue->title),
-                        ['controller' => 'Issues', 'action' => 'view', $issue->slug],
-                        ['class' => 'hover:text-red-800']
-                    ); ?>
-                </td>
-                <td class="text-left"><?= h($issue->description) ?></td>
-                <td class="text-left"><?= h($issue->created) ?></td>
+                    <td class="text-left">
+                        <?= $this->Html->link(
+                            h($issue->title),
+                            ['controller' => 'Issues', 'action' => 'view', $issue->slug],
+                            ['class' => 'hover:text-red-800']
+                        ); ?>
+                    </td>
+                    <td class="text-left"><?= h($issue->description) ?></td>
+                    <td class="text-left"><?= h($issue->created) ?></td>
                     <td class="text-right">
                         <?= $this->Html->link(__('View'), ['controller' => 'Issues', 'action' => 'view', $issue->slug], ['class' => 'hover:text-red-800']) ?>
                         <?= $this->Html->link(__('Edit'), ['controller' => 'Issues', 'action' => 'edit', $issue->slug], ['class' => 'hover:text-red-800']) ?>
@@ -86,6 +94,8 @@
                 </tr>
                 <?php endforeach; ?>
             </table>
+        <?php else : ?>
+            <p class="m-4 p-2 bg-gray-100"><?= __('No issues found.') ?></p>
         <?php endif; ?>
     </div>
 </div>

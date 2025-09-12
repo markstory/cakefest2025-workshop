@@ -23,11 +23,15 @@
             <tbody>
                 <?php foreach ($labels as $label): ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:p-2">
-                    <td class="text-left">
-                <?= $label->hasValue('organization')
-                    ? $this->Html->link($label->organization->name, ['controller' => 'Organizations', 'action' => 'view', $label->organization->id], ['class' => 'hover:text-red-800'])
-                    : ''
-                ?></td>
+                        <td class="text-left">
+                    <?php if ($label->hasValue('organization')) : ?>
+                        <?= $this->Html->link(
+                            $label->organization->name,
+                            ['controller' => 'Organizations', 'action' => 'view', $label->organization->slug],
+                            ['class' => 'hover:text-red-800']
+                        ); ?>
+                    <?php endif ?>
+                    </td>
                         <td class="text-left">
                     <?= $this->Html->link(h($label->title), ['action' => 'view', $label->slug], ['class' => 'hover:text-red-800']) ?>
                 </td>

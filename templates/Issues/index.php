@@ -25,11 +25,15 @@
                     <td class="text-left">
                     <?= $this->Html->link(h($issue->title), ['action' => 'view', $issue->slug], ['class' => 'hover:text-red-800']) ?>
                 </td>
-                        <td class="text-left">
-                <?= $issue->hasValue('project')
-                    ? $this->Html->link($issue->project->name, ['controller' => 'Projects', 'action' => 'view', $issue->project->id], ['class' => 'hover:text-red-800'])
-                    : ''
-                ?></td>
+                            <td class="text-left">
+                    <?php if ($issue->hasValue('project')) : ?>
+                        <?= $this->Html->link(
+                            $issue->project->name,
+                            ['controller' => 'Projects', 'action' => 'view', $issue->project->slug],
+                            ['class' => 'hover:text-red-800']
+                        ); ?>
+                    <?php endif ?>
+                    </td>
                         <td class="text-left"><?= h($issue->created) ?></td>
                         <td class="text-left"><?= h($issue->modified) ?></td>
                     <td class="flex justify-center items-center gap-2">

@@ -62,15 +62,15 @@
                 </tr>
                 <?php foreach ($organization->labels as $label) : ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:py-2 *:px-1">
-                <td class="text-left">
-                    <?= $this->Html->link(
-                        h($label->title),
-                        ['controller' => 'Labels', 'action' => 'view', $label->slug],
-                        ['class' => 'hover:text-red-800']
-                    ); ?>
-                </td>
-                <td class="text-left"><?= h($label->created) ?></td>
-                <td class="text-left"><?= h($label->modified) ?></td>
+                    <td class="text-left">
+                        <?= $this->Html->link(
+                            h($label->title),
+                            ['controller' => 'Labels', 'action' => 'view', $label->slug],
+                            ['class' => 'hover:text-red-800']
+                        ); ?>
+                    </td>
+                    <td class="text-left"><?= h($label->created) ?></td>
+                    <td class="text-left"><?= h($label->modified) ?></td>
                     <td class="text-right">
                         <?= $this->Html->link(__('View'), ['controller' => 'Labels', 'action' => 'view', $label->slug], ['class' => 'hover:text-red-800']) ?>
                         <?= $this->Html->link(__('Edit'), ['controller' => 'Labels', 'action' => 'edit', $label->slug], ['class' => 'hover:text-red-800']) ?>
@@ -95,10 +95,10 @@
                 </tr>
                 <?php foreach ($organization->organization_members as $organizationMember) : ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:py-2 *:px-1">
-                <td class="text-right"><?= $this->Number->format($organizationMember->user_id) ?></td>
-                <td class="text-center"><?= $organizationMember->role === null ? '' : h($organizationMember->role->label()) ?></td>
-                <td class="text-left"><?= h($organizationMember->created) ?></td>
-                <td class="text-left"><?= h($organizationMember->modified) ?></td>
+                    <td class="text-right"><?= $this->Number->format($organizationMember->user_id) ?></td>
+                    <td class="text-center"><?= $organizationMember->role === null ? '' : h($organizationMember->role->label()) ?></td>
+                    <td class="text-left"><?= h($organizationMember->created) ?></td>
+                    <td class="text-left"><?= h($organizationMember->modified) ?></td>
                     <td class="text-right">
                         <?= $this->Html->link(__('View'), ['controller' => 'OrganizationMembers', 'action' => 'view', $organizationMember->id], ['class' => 'hover:text-red-800']) ?>
                         <?= $this->Html->link(__('Edit'), ['controller' => 'OrganizationMembers', 'action' => 'edit', $organizationMember->id], ['class' => 'hover:text-red-800']) ?>
@@ -122,15 +122,15 @@
                 </tr>
                 <?php foreach ($organization->projects as $project) : ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:py-2 *:px-1">
-                <td class="text-left">
-                    <?= $this->Html->link(
-                        h($project->name),
-                        ['controller' => 'Projects', 'action' => 'view', $project->slug],
-                        ['class' => 'hover:text-red-800']
-                    ); ?>
-                </td>
-                <td class="text-left"><?= h($project->created) ?></td>
-                <td class="text-left"><?= h($project->modified) ?></td>
+                    <td class="text-left">
+                        <?= $this->Html->link(
+                            h($project->name),
+                            ['controller' => 'Projects', 'action' => 'view', $project->slug],
+                            ['class' => 'hover:text-red-800']
+                        ); ?>
+                    </td>
+                    <td class="text-left"><?= h($project->created) ?></td>
+                    <td class="text-left"><?= h($project->modified) ?></td>
                     <td class="text-right">
                         <?= $this->Html->link(__('View'), ['controller' => 'Projects', 'action' => 'view', $project->slug], ['class' => 'hover:text-red-800']) ?>
                         <?= $this->Html->link(__('Edit'), ['controller' => 'Projects', 'action' => 'edit', $project->slug], ['class' => 'hover:text-red-800']) ?>

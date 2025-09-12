@@ -37,7 +37,15 @@
     <table>
         <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('Project') ?></th>
-            <td><?= $issue->hasValue('project') ? $this->Html->link($issue->project->name, ['controller' => 'Projects', 'action' => 'view', $issue->project->slug], ['class' => 'hover:text-red-800']) : '' ?></td>
+            <td>
+            <?php if ($issue->hasValue('project')): ?>
+                <?= $this->Html->link(
+                    $issue->project->name,
+                    ['controller' => 'Projects', 'action' => 'view', $issue->project->slug],
+                    ['class' => 'hover:text-red-800']
+                ); ?>
+            <?php endif; ?>
+            </td>
         </tr>
         <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('Assigned User Id') ?></th>
@@ -74,15 +82,15 @@
                 </tr>
                 <?php foreach ($issue->labels as $label) : ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:py-2 *:px-1">
-                <td class="text-left">
-                    <?= $this->Html->link(
-                        h($label->title),
-                        ['controller' => 'Labels', 'action' => 'view', $label->slug],
-                        ['class' => 'hover:text-red-800']
-                    ); ?>
-                </td>
-                <td class="text-left"><?= h($label->created) ?></td>
-                <td class="text-left"><?= h($label->modified) ?></td>
+                    <td class="text-left">
+                        <?= $this->Html->link(
+                            h($label->title),
+                            ['controller' => 'Labels', 'action' => 'view', $label->slug],
+                            ['class' => 'hover:text-red-800']
+                        ); ?>
+                    </td>
+                    <td class="text-left"><?= h($label->created) ?></td>
+                    <td class="text-left"><?= h($label->modified) ?></td>
                     <td class="text-right">
                         <?= $this->Html->link(__('View'), ['controller' => 'Labels', 'action' => 'view', $label->slug], ['class' => 'hover:text-red-800']) ?>
                         <?= $this->Html->link(__('Edit'), ['controller' => 'Labels', 'action' => 'edit', $label->slug], ['class' => 'hover:text-red-800']) ?>
