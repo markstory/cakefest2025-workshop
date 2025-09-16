@@ -40,7 +40,17 @@
                         <td class="text-left"><?= h($label->modified) ?></td>
                     <td class="flex justify-center items-center gap-2">
                     <?= $this->Html->link(__('Edit'), ['action' => 'edit', $label->slug], ['class' => 'hover:text-red-800']) ?>
-                    <?= $this->Html->link(__('Delete'), ['action' => 'deleteConfirm', $label->slug], ['class' => 'hover:text-red-800']) ?>
+                    <?= $this->Html->link(
+                        __('Delete'),
+                        ['action' => 'deleteConfirm', $label->slug],
+                        [
+                            'class' => 'hover:text-red-800',
+                            'dropdown-close' => true,
+                            'hx-get' => $this->Url->build(['action' => 'deleteConfirm', $label->slug]),
+                            'hx-target' => 'body',
+                            'hx-swap' => 'beforeend',
+                        ]
+                    ) ?>
                 </td>
             </tr>
             <?php endforeach; ?>
