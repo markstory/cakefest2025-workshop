@@ -25,7 +25,6 @@ declare(strict_types=1);
     <?= $this->fetch('script') ?>
 </head>
 <body class="bg-gray-500">
-<!-- TODO: Use <modal-window> -->
 <div class="grid grid-cols-3 grid-rows-3">
     <?= $this->fetch('content') ?>
 </div>
