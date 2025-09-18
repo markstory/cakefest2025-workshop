@@ -17,9 +17,14 @@
 {% set annotations = DocBlock.buildTableAnnotations(associations, associationInfo, behaviors, entity, namespace) %}
 {% set generatedFunctions = ['initialize'] %}
 {% set hasSlug = 'slug' in fields %}
+{% set hasColor = 'color' in fields %}
+{% set classImports = ['Cake\\ORM\\Query\\SelectQuery', 'Cake\\ORM\\RulesChecker', 'Cake\\ORM\\Table', 'Cake\\Validation\\Validator'] %}
+{% if hasColor %}
+    {%~ set classImports = classImports|merge(['App\\Model\\Enum\\AppColors']) %}
+{% endif %}
 {{ element('Bake.file_header', {
     namespace: fileBuilder.namespace,
-    classImports: fileBuilder.classImports(['Cake\\ORM\\Query\\SelectQuery', 'Cake\\ORM\\RulesChecker', 'Cake\\ORM\\Table', 'Cake\\Validation\\Validator']),
+    classImports: fileBuilder.classImports(classImports),
 }) }}
 
 {{ DocBlock.classDescription(name, 'Model', annotations)|raw }}
@@ -65,6 +70,9 @@ class {{ name }}Table extends Table{{ fileBuilder.classBuilder.implements ? ' im
     {%~ for name, className in enums %}
         $this->getSchema()->setColumnType('{{ name }}', \Cake\Database\Type\EnumType::from(\{{ className }}::class));
     {%~ endfor %}
+{% endif %}
+{%~ if hasColor %}
+        $this->getSchema()->setColumnType('color', \Cake\Database\Type\EnumType::from(AppColors::class));
 {% endif %}
 {% if behaviors %}
 
