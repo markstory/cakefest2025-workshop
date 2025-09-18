@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use App\Model\Enum\AppColors;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
@@ -47,6 +48,7 @@ class LabelsTable extends Table
         $this->setDisplayField('title');
 
         $this->setPrimaryKey('id');
+        $this->getSchema()->setColumnType('color', \Cake\Database\Type\EnumType::from(AppColors::class));
 
         $this->addBehavior('Timestamp');
         $this->addBehavior('Sluggable', [
@@ -92,7 +94,7 @@ class LabelsTable extends Table
 
         return $validator;
     }
-
+    
     /**
      * Returns a rules checker object that will be used for validating
      * application integrity.
@@ -118,19 +120,12 @@ class LabelsTable extends Table
     {
         if ($template === 'view') {
             if ($key === 'fields') {
-                return ['title', 'organization_id', 'color', 'created', 'modified', 'organization', 'issues'];
-            }
-            if ($key === 'relatedFields') {
-                return [
-                    'title',
-                    'created',
-                    'modified',
-                ];
+                return ['organization_id', 'slug', 'color', 'created', 'modified', 'title', 'organization', 'issues'];
             }
         }
         if ($template === 'index') {
             if ($key === 'fields') {
-                return ['organization_id', 'title', 'slug', 'color', 'created', 'modified'];
+                return ['organization_id', 'slug', 'color', 'created', 'modified', 'title', 'organization', 'issues'];
             }
         }
 
