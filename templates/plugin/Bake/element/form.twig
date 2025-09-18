@@ -60,6 +60,8 @@
             {%~ set fieldData = Bake.columnData(field, schema) %}
             {%~ if fieldData.type in ['date', 'datetime', 'time'] and fieldData.null %}
             echo $this->Form->control('{{ field }}', ['empty' => true]);
+            {%~ elseif field == 'color' %}
+            echo $this->Form->control('{{ field }}', ['type' => 'color']);
             {%~ else %}
             echo $this->Form->control('{{ field }}');
             {%~ endif %}
