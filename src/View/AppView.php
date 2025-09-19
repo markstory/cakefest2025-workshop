@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace App\View;
 
 use Cake\View\View;
+use App\View\Widget\ColorPickerWidget;
 
 /**
  * Application View
@@ -38,7 +39,12 @@ class AppView extends View
     public function initialize(): void
     {
         $this->loadHelper('Paginator', ['templates' => 'paginator-templates']);
-        $this->loadHelper('Form', ['templates' => 'form-templates']);
+        $this->loadHelper('Form', [
+            'templates' => 'form-templates',
+            'widgets' => [
+                'colorpicker' => [ColorPickerWidget::class, '_view'],
+            ],
+        ]);
         $this->loadHelper('Html', ['templates' => 'html-templates']);
         $this->loadHelper('ViteAsset');
     }
