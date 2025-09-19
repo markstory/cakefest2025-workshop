@@ -19,12 +19,12 @@ return [
     'selectMultiple' => '<select class="border border-slate-500 col-span-2 rounded-sm max-w-md min-w-50 p-1" name="{{name}}[]" multiple="multiple"{{attrs}}>{{content}}</select>',
     'radioWrapper' => '<div class="col-span-2 col-start-2 flex gap-2">{{label}}</div>',
 
-    'colorPickerIcon' => '<span class="rounded-sm w-4 h-4 inline-block align-middle bg-{{color}}"></span>',
+    'colorPickerIcon' => '<span class="rounded-sm w-8 h-8 inline-block align-middle bg-{{color}}"></span>',
     'colorPickerOption' => <<<HTML
-        <label class="rounded-sm p-2 inline-block"{{attrs}}>
-            <input type="radio" name="{{name}}" value="{{value}}" {{attrs}}>
+        <label class="rounded-sm p-2 flex flex-col w-20 items-center has-[:checked]:bg-yellow-100">
+            <input type="radio" name="{{name}}" value="{{value}}" class="appearance-none" {{attrs}}>
             {{text}}
         </label>
     HTML,
-    'colorPickerContainer' => '<div{{attrs}}>{{hidden}}{{options}}</div>',
+    'colorPickerContainer' => '<div class="grid grid-cols-6 col-span-2"{{attrs}}>{{hidden}}{{options}}</div>',
 ];

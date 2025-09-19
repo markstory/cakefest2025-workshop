@@ -45,7 +45,7 @@ class ColorPickerWidget extends BasicWidget
                 $optionBody .= ' ' . h($color->value);
             }
             $optAttrs = [
-                'selected' => $color->value == $selected,
+                'checked' => $color->value == $selected,
             ];
 
             $options[] = $this->templates->format('colorPickerOption', [

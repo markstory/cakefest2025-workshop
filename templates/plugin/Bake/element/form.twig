@@ -61,7 +61,7 @@
             {%~ if fieldData.type in ['date', 'datetime', 'time'] and fieldData.null %}
             echo $this->Form->control('{{ field }}', ['empty' => true]);
             {%~ elseif field == 'color' %}
-            echo $this->Form->control('{{ field }}', ['type' => 'color']);
+            echo $this->Form->control('{{ field }}', ['type' => 'colorpicker']);
             {%~ else %}
             echo $this->Form->control('{{ field }}');
             {%~ endif %}

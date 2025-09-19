@@ -36,10 +36,6 @@
     </div>
     <table>
         <tr class="*:pb-2">
-            <th class="text-left pr-2"><?= __('Title') ?></th>
-            <td><?= h($label->title) ?></td>
-        </tr>
-        <tr class="*:pb-2">
             <th class="text-left pr-2"><?= __('Organization') ?></th>
             <td>
             <?php if ($label->hasValue('organization')): ?>
@@ -52,9 +48,11 @@
             </td>
         </tr>
         <tr class="*:pb-2">
-            <th class="text-left pr-2"><?= __('Color') ?></th>
-            <td><?= h($label->color) ?></td>
+            <th class="text-left pr-2"><?= __('Title') ?></th>
+            <td><?= h($label->title) ?></td>
         </tr>
+        <tr>
+            <th class="text-left pb-2 pr-2"><?= __('Color') ?></th>            <td><?= $label->color === null ? '' : h($label->color->label()) ?></td>        </tr>
         <tr>
             <th class="text-left pb-2 pr-2"><?= __('Created') ?></th>
             <td><?= h($label->created) ?></td>
