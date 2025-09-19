@@ -94,7 +94,7 @@ class LabelsTable extends Table
 
         return $validator;
     }
-    
+
     /**
      * Returns a rules checker object that will be used for validating
      * application integrity.
@@ -120,12 +120,12 @@ class LabelsTable extends Table
     {
         if ($template === 'view') {
             if ($key === 'fields') {
-                return ['organization_id', 'slug', 'color', 'created', 'modified', 'title', 'organization', 'issues'];
+                return ['organization_id', 'title', 'color', 'created', 'modified'];
             }
         }
         if ($template === 'index') {
             if ($key === 'fields') {
-                return ['organization_id', 'slug', 'color', 'created', 'modified', 'title', 'organization', 'issues'];
+                return ['organization_id', 'title', 'color', 'created', 'modified'];
             }
         }
 
