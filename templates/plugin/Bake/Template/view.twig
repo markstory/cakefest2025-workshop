@@ -173,6 +173,10 @@
                             ['class' => 'hover:text-red-800']
                         ); ?>
                     </td>
+            {%~ elseif field == 'color' %}
+                    <td class="text-left">
+                        <?= $this->element('color-chip', ['color' => ${{ otherSingularVar }}->{{ field }}, 'text' => false]) ?>
+                    </td>
             {%~ elseif columnData.type starts with 'enum-' %}
                     <td class="text-center"><?= ${{ otherSingularVar }}->{{ field }} === null ? '' : h(${{ otherSingularVar }}->{{ field }}->{% if supportsLabel %}label(){% else %}value{% endif %}) ?></td>
             {%~ elseif columnData.type == 'boolean' %}

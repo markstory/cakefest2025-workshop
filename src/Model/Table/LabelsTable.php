@@ -122,6 +122,13 @@ class LabelsTable extends Table
             if ($key === 'fields') {
                 return ['organization_id', 'title', 'color', 'created', 'modified'];
             }
+            if ($key === 'relatedFields') {
+                return [
+                    'color',
+                    'title',
+                    'created',
+                ];
+            }
         }
         if ($template === 'index') {
             if ($key === 'fields') {
