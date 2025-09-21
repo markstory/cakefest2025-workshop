@@ -75,13 +75,16 @@
         <?php if (!empty($issue->labels)) : ?>
             <table class="w-full">
                 <tr>
+                    <th class="text-left pb-2"><?= __('Color') ?></th>
                     <th class="text-left pb-2"><?= __('Title') ?></th>
                     <th class="text-left pb-2"><?= __('Created') ?></th>
-                    <th class="text-left pb-2"><?= __('Modified') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
                 <?php foreach ($issue->labels as $label) : ?>
                 <tr class="odd:bg-white even:bg-gray-50 *:py-2 *:px-1">
+                    <td class="text-left">
+                        <?= $this->element('color-chip', ['color' => $label->color, 'text' => false]) ?>
+                    </td>
                     <td class="text-left">
                         <?= $this->Html->link(
                             h($label->title),
@@ -90,7 +93,6 @@
                         ); ?>
                     </td>
                     <td class="text-left"><?= h($label->created) ?></td>
-                    <td class="text-left"><?= h($label->modified) ?></td>
                     <td class="text-right">
                         <?= $this->Html->link(__('View'), ['controller' => 'Labels', 'action' => 'view', $label->slug], ['class' => 'hover:text-red-800']) ?>
                         <?= $this->Html->link(__('Edit'), ['controller' => 'Labels', 'action' => 'edit', $label->slug], ['class' => 'hover:text-red-800']) ?>

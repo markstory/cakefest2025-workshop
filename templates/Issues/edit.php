@@ -4,11 +4,12 @@
  * @var \App\Model\Entity\Issue $issue
  * @var string[]|\Cake\Collection\CollectionInterface $projects
  * @var string[]|\Cake\Collection\CollectionInterface $labels
+
  */
 ?>
 <div class="flex justify-between">
     <div class="flex gap-2 mb-3">
-        <?= $this->Html->link('< ', ['action' => 'index'], ['class' => 'text-xl hover:text-red-800', 'title' => __('List Issues')]) ?>
+        <?= $this->Html->link('< ', ['action' => 'view', $issue->slug], ['class' => 'text-xl hover:text-red-800', 'title' => __('View Issues')]) ?>
         <h3 class="font-bold text-xl"><?= __('Edit Issue') ?></h3>
     </div>
     <?= $this->element('components/drop-down', [
