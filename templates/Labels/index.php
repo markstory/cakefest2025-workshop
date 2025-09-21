@@ -35,7 +35,9 @@
                         <td class="text-left">
                     <?= $this->Html->link(h($label->title), ['action' => 'view', $label->slug], ['class' => 'hover:text-red-800']) ?>
                 </td>
-                        <td class="text-center"><?= $label->color === null ? '' : h($label->color->label()) ?></td>
+                        <td class="text-left">
+                    <?= $this->element('color-chip', ['color' => $label->color]) ?>
+                </td>
                         <td class="text-left"><?= h($label->created) ?></td>
                         <td class="text-left"><?= h($label->modified) ?></td>
                     <td class="flex justify-center items-center gap-2">
