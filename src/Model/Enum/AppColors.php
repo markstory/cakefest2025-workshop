@@ -41,6 +41,7 @@ enum AppColors: string implements EnumLabelInterface
 
     public function className(): string
     {
+        // XXX: comments are loadbearing, as tailwind scans source for class names.
         return match ($this) {
             // bg-red-200
             AppColors::Red => 'red-200',
