@@ -43,7 +43,9 @@ class IssueCommentsTable extends Table
         parent::initialize($config);
 
         $this->setTable('issue_comments');
+
         $this->setDisplayField('id');
+
         $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
@@ -80,7 +82,7 @@ class IssueCommentsTable extends Table
 
         return $validator;
     }
-
+    
     /**
      * Returns a rules checker object that will be used for validating
      * application integrity.
@@ -94,5 +96,28 @@ class IssueCommentsTable extends Table
         $rules->add($rules->existsIn(['user_id'], 'Users'), ['errorField' => 'user_id']);
 
         return $rules;
+    }
+
+    /**
+     * Returns the configuration for this table.
+     *
+     * @param string $template The view name being generated.
+     * @param string $key The config key to get.
+     * @return mixed
+     */
+    public function bakeConfig(string $template, string $key): mixed
+    {
+        if ($template === 'view') {
+            if ($key === 'fields') {
+                return ['issue_id', 'user_id', 'description', 'created', 'modified', 'issue', 'user'];
+            }
+        }
+        if ($template === 'index') {
+            if ($key === 'fields') {
+                return ['issue_id', 'user_id', 'description', 'created', 'modified', 'issue', 'user'];
+            }
+        }
+
+        return null;
     }
 }

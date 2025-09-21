@@ -42,7 +42,9 @@ class IssueActivitiesTable extends Table
         parent::initialize($config);
 
         $this->setTable('issue_activities');
+
         $this->setDisplayField('activity_type');
+
         $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
@@ -72,7 +74,7 @@ class IssueActivitiesTable extends Table
 
         return $validator;
     }
-
+    
     /**
      * Returns a rules checker object that will be used for validating
      * application integrity.
@@ -85,5 +87,28 @@ class IssueActivitiesTable extends Table
         $rules->add($rules->existsIn(['issue_id'], 'Issues'), ['errorField' => 'issue_id']);
 
         return $rules;
+    }
+
+    /**
+     * Returns the configuration for this table.
+     *
+     * @param string $template The view name being generated.
+     * @param string $key The config key to get.
+     * @return mixed
+     */
+    public function bakeConfig(string $template, string $key): mixed
+    {
+        if ($template === 'view') {
+            if ($key === 'fields') {
+                return ['issue_id', 'activity_type', 'created', 'modified', 'issue'];
+            }
+        }
+        if ($template === 'index') {
+            if ($key === 'fields') {
+                return ['issue_id', 'activity_type', 'created', 'modified', 'issue'];
+            }
+        }
+
+        return null;
     }
 }
