@@ -39,7 +39,7 @@ class ColorPickerWidget extends BasicWidget
         $options = [];
         foreach ($colors as $color) {
             $optionBody = $this->templates->format('colorPickerIcon', [
-                'color' => $color->className(),
+                'color' => $color->tailwindName(),
             ]);
             if (isset($data['showName']) && $data['showName']) {
                 $optionBody .= ' ' . h($color->value);

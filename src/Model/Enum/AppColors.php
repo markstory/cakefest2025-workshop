@@ -39,7 +39,7 @@ enum AppColors: string implements EnumLabelInterface
         return Inflector::humanize(Inflector::underscore($this->name));
     }
 
-    public function className(): string
+    public function tailwindName(): string
     {
         // XXX: comments are loadbearing, as tailwind scans source for class names.
         return match ($this) {
