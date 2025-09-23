@@ -20,6 +20,15 @@ class AppBakeHelper extends Helper
      */
     protected array $_defaultConfig = [];
 
+    public function templateControllerData(Table $table, array $actions): array
+    {
+        $actions = $table->bakeConfig('controller', 'actions') ?? $actions;
+
+        return [
+            'actions' => $actions,
+        ];
+    }
+
     public function templateViewData(Table $table, array $associations): array
     {
         // TODO define enums?

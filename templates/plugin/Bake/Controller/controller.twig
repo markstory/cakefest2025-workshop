@@ -21,8 +21,10 @@
     namespace: "#{namespace}\\Controller#{prefix}",
     classImports: (plugin or prefix) ? ["#{baseNamespace}\\Controller\\AppController"] : [],
 }) }}
+{% set AppBake = _view.loadHelper('AppBake') %}
 {% set has_login = 'login' in actions and Bake.hasPlugin('Authentication') %}
 {% set include_initialize = components or helpers or has_login %}
+{% set viewData = AppBake.templateControllerData(modelObj, actions) %}
 
 /**
  * {{ name }} Controller
@@ -60,7 +62,7 @@ class {{ name }}Controller extends AppController
     }
     {%~ if actions|length %}{{ "\n" }}{% endif %}
 {% endif %}
-{% for action in actions %}
+{% for action in viewData.actions %}
     {%~ if loop.index > 1 %}{{ "\n" }}{% endif %}
     {{- element('Bake.Controller/' ~ action) -}}
 {% endfor %}
