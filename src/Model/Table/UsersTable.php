@@ -132,6 +132,11 @@ class UsersTable extends Table
                 return ['name', 'email', 'email_verified', 'last_active', 'created'];
             }
         }
+        if ($template === 'controller') {
+            if ($key === 'actions') {
+                return ['index', 'view', 'add', 'edit', 'delete', 'impersonate'];
+            }
+        }
 
         return null;
     }

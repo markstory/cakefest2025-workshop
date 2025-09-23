@@ -35,7 +35,6 @@ class UsersController extends AppController
         $user = $this->Users->get($id, contain: ['IssueComments', 'OrganizationMembers']);
         $this->set(compact('user'));
     }
-
     /**
      * Add method
      *
@@ -77,7 +76,6 @@ class UsersController extends AppController
         }
         $this->set(compact('user'));
     }
-
     /**
      * Delete method
      *
@@ -109,5 +107,21 @@ class UsersController extends AppController
     {
         $user = $this->Users->get($id);
         $this->set('user', $user);
+    }
+
+    /**
+     * Impersonate method
+     *
+     * @param string|null $id User id.
+     * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function impersonate($id = null)
+    {
+        // XXX This is horribly insecure and should never be used.
+        $user = $this->Users->get($id, contain: []);
+        $this->request->getSession()->write('Auth.User', $user->toArray());
+
+        return $this->redirect($this->referer());
     }
 }
