@@ -23,7 +23,11 @@
 {% set AppBake = _view.loadHelper('AppBake') %}
 {% set associations = {'BelongsTo': [], 'HasOne': [], 'HasMany': [], 'BelongsToMany': []}|merge(associations) %}
 {% set viewData = AppBake.templateViewData(modelObject, associations) %}
-{% set pK = '$' ~ singularVar ~ '->' ~ primaryKey[0] %}
+{% if hasSlug %}
+    {%~ set key = '$' ~ singularVar ~ '->slug' %}
+{% else %}
+    {%~ set key = '$' ~ singularVar ~ '->' ~ primaryKey[0] %}
+{% endif %}
 
 <div class="w-full">
     <div class="flex justify-between">
@@ -35,29 +39,13 @@
             'id' => '{{ singularVar }}-view-action-menu',
             'label' => __('Actions'),
             'content' => function () use (${{ singularVar }}): void {
+{% for action in viewData.actions %}
                 echo $this->Html->link(
-                    __('Edit {{ singularHumanName }}'),
-{% if hasSlug %}
-                    ['action' => 'edit', ${{ singularVar }}->slug],
-{% else %}
-                    ['action' => 'edit', {{ pK|raw }}],
-{% endif %}
+                    __('{{ action['title'] }}'),
+                    ['action' => '{{ action["action"] }}', {{ key|raw }}],
                     ['class' => 'p-2 hover:text-red-800 text-left', 'role' => 'menuitem'],
                 );
-                echo $this->Html->link(
-                    __('Delete {{ singularHumanName }}'),
-{% if hasSlug %}
-                    ['action' => 'deleteConfirm', ${{ singularVar }}->slug],
-{% else %}
-                    ['action' => 'deleteConfirm', {{ pK|raw }}],
-{% endif %}
-                    ['class' => 'p-2 hover:text-red-800 text-left', 'role' => 'menuitem'],
-                );
-                echo $this->Html->link(
-                    __('New {{ singularHumanName }}'),
-                    ['action' => 'add'],
-                    ['class' => 'p-2 hover:text-red-800 text-left', 'role' => 'menuitem'],
-                );
+{% endfor %}
             },
         ]); ?>
 

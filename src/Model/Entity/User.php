@@ -15,7 +15,7 @@ use Cake\ORM\Entity;
  * @property string|null $name
  * @property \Cake\I18n\DateTime|null $last_active
  * @property \Cake\I18n\DateTime|null $created
- * @property \Cake\I18n\DateTime|null $updated
+ * @property \Cake\I18n\DateTime|null $modified
  *
  * @property \App\Model\Entity\IssueComment[] $issue_comments
  * @property \App\Model\Entity\OrganizationMember[] $organization_members
@@ -38,7 +38,7 @@ class User extends Entity
         'name' => true,
         'last_active' => true,
         'created' => true,
-        'updated' => true,
+        'modified' => true,
         'issue_comments' => true,
         'organization_members' => true,
     ];

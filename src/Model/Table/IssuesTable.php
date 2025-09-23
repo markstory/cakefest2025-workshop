@@ -151,7 +151,7 @@ class IssuesTable extends Table
             if ($key === 'displayAssociations') {
                 // Associations names to be displayed in 'related' tables.
                 return [
-                    'Labels',
+                    'Labels', 'IssueActivities',
                 ];
             }
         }

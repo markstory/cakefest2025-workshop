@@ -43,7 +43,9 @@ class UsersTable extends Table
         parent::initialize($config);
 
         $this->setTable('users');
+
         $this->setDisplayField('name');
+
         $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
@@ -102,5 +104,35 @@ class UsersTable extends Table
         $rules->add($rules->isUnique(['email']), ['errorField' => 'email']);
 
         return $rules;
+    }
+
+    /**
+     * Returns the configuration for this table.
+     *
+     * @param string $template The view name being generated.
+     * @param string $key The config key to get.
+     * @return mixed
+     */
+    public function bakeConfig(string $template, string $key): mixed
+    {
+        if ($template === 'view') {
+            if ($key === 'fields') {
+                return ['name', 'email', 'email_verified', 'last_active', 'created', 'modified'];
+            }
+            if ($key === 'actions') {
+                return [
+                    ['title' => 'Edit User', 'action' => 'edit'],
+                    ['title' => 'Impersonate User', 'action' => 'impersonate'],
+                    ['title' => 'Delete User', 'action' => 'deleteConfirm'],
+                ];
+            }
+        }
+        if ($template === 'index') {
+            if ($key === 'fields') {
+                return ['name', 'email', 'email_verified', 'last_active', 'created'];
+            }
+        }
+
+        return null;
     }
 }

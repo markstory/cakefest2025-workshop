@@ -34,11 +34,18 @@ class AppBakeHelper extends Helper
                 return $fields + $value;
             }, []);
 
+        $defaultActions = [
+            ['title' => 'Edit User', 'action' => 'edit'],
+            ['title' => 'Delete User', 'action' => 'deleteConfirm'],
+            ['title' => 'New User', 'action' => 'add'],
+        ];
+
         return [
             'fields' => $fields,
             'displayAssociations' => $table->bakeConfig('view', 'displayAssociations'),
             'associationFields' => $associationFields,
             'associations' => $associations,
+            'actions' => $table->bakeConfig('view', 'actions') ?? $defaultActions,
         ];
     }
 
