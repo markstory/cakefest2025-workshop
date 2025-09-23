@@ -36,7 +36,6 @@ class IssueCommentsController extends AppController
         $issueComment = $this->IssueComments->get($id, contain: ['Issues', 'Users']);
         $this->set(compact('issueComment'));
     }
-
     /**
      * Add method
      *
@@ -82,7 +81,6 @@ class IssueCommentsController extends AppController
         $users = $this->IssueComments->Users->find('list', limit: 200)->all();
         $this->set(compact('issueComment', 'issues', 'users'));
     }
-
     /**
      * Delete method
      *
