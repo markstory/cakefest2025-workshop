@@ -18,17 +18,17 @@
             'label' => __('Actions'),
             'content' => function () use ($issue): void {
                 echo $this->Html->link(
-                    __('Edit User'),
+                    __('Edit Issue'),
                     ['action' => 'edit', $issue->slug],
                     ['class' => 'p-2 hover:text-red-800 text-left', 'role' => 'menuitem'],
                 );
                 echo $this->Html->link(
-                    __('Delete User'),
+                    __('Delete Issue'),
                     ['action' => 'deleteConfirm', $issue->slug],
                     ['class' => 'p-2 hover:text-red-800 text-left', 'role' => 'menuitem'],
                 );
                 echo $this->Html->link(
-                    __('New User'),
+                    __('New Issue'),
                     ['action' => 'add', $issue->slug],
                     ['class' => 'p-2 hover:text-red-800 text-left', 'role' => 'menuitem'],
                 );

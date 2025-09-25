@@ -6,6 +6,7 @@ namespace App\View\Helper;
 // Transitive dependency of bake
 use Brick\VarExporter\VarExporter;
 use Cake\ORM\Table;
+use Cake\Utility\Inflector;
 use Cake\View\Helper;
 
 /**
@@ -43,10 +44,11 @@ class AppBakeHelper extends Helper
                 return $fields + $value;
             }, []);
 
+        $name = Inflector::singularize($table->getAlias());
         $defaultActions = [
-            ['title' => 'Edit User', 'action' => 'edit'],
-            ['title' => 'Delete User', 'action' => 'deleteConfirm'],
-            ['title' => 'New User', 'action' => 'add'],
+            ['title' => 'Edit ' . $name, 'action' => 'edit'],
+            ['title' => 'Delete ' . $name, 'action' => 'deleteConfirm'],
+            ['title' => 'New ' . $name, 'action' => 'add'],
         ];
 
         return [

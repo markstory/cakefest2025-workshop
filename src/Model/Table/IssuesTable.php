@@ -127,7 +127,12 @@ class IssuesTable extends Table
     {
         $this->changes = [];
         if ($entity->isDirty('labels')) {
-            $this->changes[] = IssueActivityTypes::LabelsChanged;
+            $original = $entity->getOriginal('labels', allowFallback: true);
+            $originalIds = collection($original)->sortBy('id')->extract('id')->toList();
+            $currentIds = collection($entity->labels)->sortBy('id')->extract('id')->toList();
+            if ($originalIds != $currentIds) {
+                $this->changes[] = IssueActivityTypes::LabelsChanged;
+            }
         }
         if ($entity->isDirty('title')) {
             $this->changes[] = IssueActivityTypes::TitleChanged;
