@@ -33,7 +33,15 @@
     <div class="flex justify-between">
         <div class="flex gap-2 mb-3">
             <?= $this->Html->link('< ', ['action' => 'index'], ['class' => 'text-xl hover:text-red-800', 'title' => __('List {{ pluralHumanName }}')]) ?>
-            <h3 class="font-bold text-xl"><?= h(${{ singularVar }}->{{ displayField }}) ?></h3>
+            <h3 class="font-bold text-xl">
+{% set columnData = Bake.columnData(displayField, schema) %}
+{% if columnData.type starts with 'enum-' %}
+    {%~ set supportsLabel = Bake.enumSupportsLabel(displayField, schema) %}
+                <?= h(${{ singularVar }}?->{{ displayField }}->{% if supportsLabel %}label(){% else %}value{% endif %} ?? '') ?>
+{% else %}
+                <?= h(${{ singularVar }}->{{ displayField }}); ?>
+{% endif %}
+            </h3>
         </div>
         <?= $this->element('components/drop-down', [
             'id' => '{{ singularVar }}-view-action-menu',
@@ -100,6 +108,7 @@
             <th class="text-left pb-2 pr-2"><?= __('{{ field|humanize }}') ?></th>
         {%- set supportsLabel = Bake.enumSupportsLabel(field, schema) %}
         {%- if columnData.null %}
+        // todo this
             <td><?= ${{ singularVar }}->{{ field }} === null ? '' : h(${{ singularVar }}->{{ field }}->{% if supportsLabel %}label(){% else %}value{% endif %}) ?></td>
         {%- else %}
             <td><?= h(${{ singularVar }}->{{ field }}->{% if supportsLabel %}label(){% else %}value{% endif %}) ?></td>
@@ -156,7 +165,11 @@
             {%~ if field == details.displayField %}
                     <td class="text-left">
                         <?= $this->Html->link(
+                {%~ if columnData.type starts with 'enum-' %}
+                            h(${{ otherSingularVar }}?->{{ field }}->{% if supportsLabel %}label(){% else %}value{% endif %} ?? ''),
+                {%~ else ~%}
                             h(${{ otherSingularVar }}->{{ field }}),
+                {%~ endif ~%}
                             ['controller' => '{{ details.controller }}', 'action' => 'view', ${{ otherSingularVar }}->{{ details.linkField }}],
                             ['class' => 'hover:text-red-800']
                         ); ?>
@@ -166,6 +179,7 @@
                         <?= $this->element('color-chip', ['color' => ${{ otherSingularVar }}->{{ field }}, 'text' => false]) ?>
                     </td>
             {%~ elseif columnData.type starts with 'enum-' %}
+            // todo this
                     <td class="text-center"><?= ${{ otherSingularVar }}->{{ field }} === null ? '' : h(${{ otherSingularVar }}->{{ field }}->{% if supportsLabel %}label(){% else %}value{% endif %}) ?></td>
             {%~ elseif columnData.type == 'boolean' %}
                     <td class="text-right"><?= h(${{ otherSingularVar }}->{{ field }} ? '✔' : '✖') ?></td>

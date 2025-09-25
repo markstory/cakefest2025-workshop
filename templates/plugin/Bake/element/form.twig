@@ -68,7 +68,6 @@
         {%~ endif %}
     {%~ endif %}
 {% endfor %}
-
 {% if associations.BelongsToMany is defined %}
     {%~ for assocName, assocData in associations.BelongsToMany %}
             echo $this->Form->control('{{ assocData.property }}._ids', ['options' => ${{ assocData.variable }}]);

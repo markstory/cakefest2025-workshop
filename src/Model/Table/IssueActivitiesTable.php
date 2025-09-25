@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use App\Model\Enum\IssueActivityTypes;
+use Cake\Database\Type\EnumType;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
@@ -53,6 +55,7 @@ class IssueActivitiesTable extends Table
             'foreignKey' => 'issue_id',
             'joinType' => 'INNER',
         ]);
+        $this->getSchema()->setColumnType('activity_type', EnumType::from(IssueActivityTypes::class));
     }
 
     /**
@@ -74,7 +77,7 @@ class IssueActivitiesTable extends Table
 
         return $validator;
     }
-    
+
     /**
      * Returns a rules checker object that will be used for validating
      * application integrity.
@@ -101,6 +104,12 @@ class IssueActivitiesTable extends Table
         if ($template === 'view') {
             if ($key === 'fields') {
                 return ['issue_id', 'activity_type', 'created', 'modified', 'issue'];
+            }
+            if ($key === 'relatedFields') {
+                return [
+                    'activity_type',
+                    'created',
+                ];
             }
         }
         if ($template === 'index') {

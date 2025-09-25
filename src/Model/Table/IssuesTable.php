@@ -3,6 +3,10 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use App\Model\Enum\IssueActivityTypes;
+use ArrayObject;
+use Cake\Datasource\EntityInterface;
+use Cake\Event\EventInterface;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
@@ -34,6 +38,7 @@ use Cake\Validation\Validator;
  */
 class IssuesTable extends Table
 {
+    protected array $changes = [];
     /**
      * Initialize method
      *
@@ -116,6 +121,31 @@ class IssuesTable extends Table
         $rules->add($rules->existsIn(['project_id'], 'Projects'), ['errorField' => 'project_id']);
 
         return $rules;
+    }
+
+    public function beforeSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
+    {
+        $this->changes = [];
+        if ($entity->isDirty('labels')) {
+            $this->changes[] = IssueActivityTypes::LabelsChanged;
+        }
+        if ($entity->isDirty('title')) {
+            $this->changes[] = IssueActivityTypes::TitleChanged;
+        }
+    }
+
+    public function afterSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
+    {
+        if ($this->changes) {
+            $records = [];
+            foreach ($this->changes as $change) {
+                $activity = $this->IssueActivities->newEmptyEntity();
+                $activity->issue_id = $entity->id;
+                $activity->activity_type = $change;
+                $records[] = $activity;
+            }
+            $this->IssueActivities->saveMany($records);
+        }
     }
 
     /**
