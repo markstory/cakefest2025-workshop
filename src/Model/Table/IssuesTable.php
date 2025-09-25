@@ -137,6 +137,12 @@ class IssuesTable extends Table
         if ($entity->isDirty('title')) {
             $this->changes[] = IssueActivityTypes::TitleChanged;
         }
+        if ($entity->isDirty('description')) {
+            $this->changes[] = IssueActivityTypes::DescriptionChanged;
+        }
+        if ($entity->isDirty('assigned_user_id')) {
+            $this->changes[] = IssueActivityTypes::AssignedUserChanged;
+        }
     }
 
     public function afterSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void

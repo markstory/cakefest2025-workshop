@@ -11,6 +11,8 @@ use Cake\Utility\Inflector;
  */
 enum IssueActivityTypes: string implements EnumLabelInterface
 {
+    case AssignedUserChanged = 'assigned_user_changed';
+    case DescriptionChanged = 'description_changed';
     case TitleChanged = 'title_changed';
     case LabelsChanged = 'labels_changed';
 
