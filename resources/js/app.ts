@@ -11,4 +11,5 @@ window.htmx = htmx;
 
 // Webcomponents
 import './components/drop-down.ts';
+import './components/issue-stream.ts';
 import './components/modal-window.ts';
