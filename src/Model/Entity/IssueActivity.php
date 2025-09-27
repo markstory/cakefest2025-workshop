@@ -10,9 +10,10 @@ use Cake\ORM\Entity;
  *
  * @property int $id
  * @property int $issue_id
- * @property string $activity_type
+ * @property \App\Model\Enum\IssueActivityTypes $activity_type
  * @property \Cake\I18n\DateTime|null $created
  * @property \Cake\I18n\DateTime|null $modified
+ * @property string $description
  *
  * @property \App\Model\Entity\Issue $issue
  */
@@ -32,6 +33,7 @@ class IssueActivity extends Entity
         'activity_type' => true,
         'created' => true,
         'modified' => true,
+        'description' => true,
         'issue' => true,
     ];
 }
