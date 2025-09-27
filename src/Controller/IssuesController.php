@@ -132,7 +132,6 @@ class IssuesController extends AppController
      */
     public function stream($id = null)
     {
-        // XXX This is horribly insecure and should never be used.
         $response = $this->response
             ->withHeader('Connection', 'keep-alive')
             ->withHeader('Content-Type', 'text/event-stream')
@@ -157,6 +156,7 @@ class IssuesController extends AppController
                 if ($i > 0 && $remaining > 5) {
                     sleep(5);
                 }
+                // XXX This should have access controls
                 $issue = $this->Issues->get($id, contain: ['IssueActivities', 'IssueComments']);
                 $content = str_replace(["\n", "\r"], '', $view->element('components/issue-stream', ['issue' => $issue]));
 

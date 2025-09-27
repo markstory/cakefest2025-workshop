@@ -17,14 +17,18 @@
  * @license       https://www.opensource.org/licenses/mit-license.php MIT License
  */
 #}
-{{ element('Bake.file_header', {
-    namespace: "#{namespace}\\Controller#{prefix}",
-    classImports: (plugin or prefix) ? ["#{baseNamespace}\\Controller\\AppController"] : [],
-}) }}
 {% set AppBake = _view.loadHelper('AppBake') %}
 {% set has_login = 'login' in actions and Bake.hasPlugin('Authentication') %}
 {% set include_initialize = components or helpers or has_login %}
 {% set viewData = AppBake.templateControllerData(modelObj, actions) %}
+{% set imports = (plugin or prefix) ? ["#{baseNamespace}\\Controller\AppController"] : [] %}
+{% if "stream" in viewData.actions %}
+    {%~ set imports = imports|merge(["Cake\\Http\\CallbackStream"]) %}
+{% endif %}
+{{ element('Bake.file_header', {
+    namespace: "#{namespace}\\Controller#{prefix}",
+    classImports: imports,
+}) }}
 
 /**
  * {{ name }} Controller

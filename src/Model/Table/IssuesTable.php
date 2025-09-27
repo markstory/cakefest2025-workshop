@@ -175,6 +175,11 @@ class IssuesTable extends Table
      */
     public function bakeConfig(string $template, string $key): mixed
     {
+        if ($template === 'controller') {
+            if ($key === 'actions') {
+                return ['index', 'add', 'edit', 'view', 'delete', 'stream'];
+            }
+        }
         if ($template === 'view') {
             if ($key === 'fields') {
                 return [
