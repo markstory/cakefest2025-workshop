@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Model\Entity;
 
+use App\Model\Enum\IssueActivityTypes;
 use Cake\ORM\Entity;
 
 /**
@@ -36,4 +37,13 @@ class IssueActivity extends Entity
         'description' => true,
         'issue' => true,
     ];
+
+    public static function make(int $issueId, IssueActivityTypes $type, string $description = ''): self
+    {
+        return new self([
+            'issue_id' => $issueId,
+            'activity_type' => $type,
+            'description' => $description,
+        ]);
+    }
 }

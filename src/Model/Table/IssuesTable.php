@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use App\Model\Entity\IssueActivity;
 use App\Model\Enum\IssueActivityTypes;
 use ArrayObject;
 use Cake\Datasource\EntityInterface;
@@ -131,31 +132,37 @@ class IssuesTable extends Table
             $originalIds = collection($original)->sortBy('id')->extract('id')->toList();
             $currentIds = collection($entity->labels)->sortBy('id')->extract('id')->toList();
             if ($originalIds != $currentIds) {
-                $this->changes[] = IssueActivityTypes::LabelsChanged;
+                $from = collection($original)->extract('name')->toList();
+                $to = collection($entity->labels)->extract('name')->toList();
+                $this->changes[] = IssueActivity::make(
+                    issueId: $entity->id,
+                    type: IssueActivityTypes::LabelsChanged,
+                    description: 'Labels changed from (' . implode(', ', $from) . ') to (' . implode(', ', $to) . ')',
+                );
             }
         }
-        if ($entity->isDirty('title')) {
-            $this->changes[] = IssueActivityTypes::TitleChanged;
-        }
-        if ($entity->isDirty('description')) {
-            $this->changes[] = IssueActivityTypes::DescriptionChanged;
-        }
-        if ($entity->isDirty('assigned_user_id')) {
-            $this->changes[] = IssueActivityTypes::AssignedUserChanged;
+        $simpleFields = [
+            'title' => IssueActivityTypes::TitleChanged,
+            'description' => IssueActivityTypes::DescriptionChanged,
+            'assigned_user_id' => IssueActivityTypes::AssignedUserChanged,
+        ];
+        foreach ($simpleFields as $field => $type) {
+            if ($entity->isDirty($field)) {
+                $from = $entity->getOriginal($field, allowFallback: true);
+                $to = $entity->{$field};
+                $this->changes[] = IssueActivity::make(
+                    issueId: $entity->id,
+                    type: $type,
+                    description: ucfirst($field) . " changed from ({$from}) to ({$to})",
+                );
+            }
         }
     }
 
     public function afterSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
     {
         if ($this->changes) {
-            $records = [];
-            foreach ($this->changes as $change) {
-                $activity = $this->IssueActivities->newEmptyEntity();
-                $activity->issue_id = $entity->id;
-                $activity->activity_type = $change;
-                $records[] = $activity;
-            }
-            $this->IssueActivities->saveMany($records);
+            $this->IssueActivities->saveMany($this->changes);
         }
     }
 
@@ -192,7 +199,7 @@ class IssuesTable extends Table
             if ($key === 'displayAssociations') {
                 // Associations names to be displayed in 'related' tables.
                 return [
-                    'Labels'
+                    'Labels',
                 ];
             }
             if ($key === 'footerElements') {
