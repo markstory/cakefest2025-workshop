@@ -192,7 +192,12 @@ class IssuesTable extends Table
             if ($key === 'displayAssociations') {
                 // Associations names to be displayed in 'related' tables.
                 return [
-                    'Labels', 'IssueActivities',
+                    'Labels'
+                ];
+            }
+            if ($key === 'footerElements') {
+                return [
+                    'element' => 'components/issue-stream',
                 ];
             }
         }

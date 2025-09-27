@@ -36,7 +36,6 @@ class AppBakeHelper extends Helper
         $fields = $table->bakeConfig('view', 'fields');
 
         $associations = $this->enrichAssociations($table, $associations);
-
         $associationFields = collection($associations['BelongsTo'])
             ->map(function ($assoc) {
                 return [$assoc['foreignKey'] => $assoc];
@@ -57,6 +56,7 @@ class AppBakeHelper extends Helper
             'associationFields' => $associationFields,
             'associations' => $associations,
             'actions' => $table->bakeConfig('view', 'actions') ?? $defaultActions,
+            'footerElements' => $table->bakeConfig('view', 'footerElements') ?? [],
         ];
     }
 
