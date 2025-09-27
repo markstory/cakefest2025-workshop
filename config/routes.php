@@ -62,6 +62,8 @@ return function (RouteBuilder $routes): void {
          */
         $builder->connect('/pages/*', 'Pages::display');
 
+        $builder->connect('/issues/stream/*', 'Issues::stream');
+
         /*
          * Connect catchall routes for all controllers.
          *
