@@ -72,6 +72,7 @@ class DbDemoCommand extends Command
         // Database Improvements //
 
         // Query optimizer hints (MySQL)
+        $table = $this->fetchTable('Users');
         $query = $table->find()
             ->contain('Emails')
             ->optimizerHint(['BKA(emails)']);
