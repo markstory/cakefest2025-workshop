@@ -11,7 +11,7 @@ use Cake\ORM\Entity;
  * @property int $id
  * @property int $organization_id
  * @property string $slug
- * @property string|null $color
+ * @property \App\Model\Enum\AppColors|null $color
  * @property \Cake\I18n\DateTime|null $created
  * @property \Cake\I18n\DateTime|null $modified
  * @property string|null $title
