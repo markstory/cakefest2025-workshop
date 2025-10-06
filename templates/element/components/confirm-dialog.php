@@ -29,7 +29,7 @@ $backUrl = $this->request->referer() ?: '/'
         'data-testid' => 'confirm-proceed',
     ]) ?>
     <?= $this->Html->link('Cancel', $backUrl, [
-        // 'modal-close' => 'true',
+        'modal-close' => 'true',
         'class' => 'rounded-sm hover:bg-gray-100 p-2',
         'data-testid' => 'confirm-cancel',
         'tabindex' => 0,

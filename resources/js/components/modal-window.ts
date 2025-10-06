@@ -47,6 +47,7 @@ class ModalWindow extends HTMLElement {
     if (dialog) {
       dialog.close();
       dialog.remove();
+      this.remove();
     } else {
       this.remove();
     }

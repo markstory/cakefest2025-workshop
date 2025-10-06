@@ -12,13 +12,13 @@ endif;
 ?>
 <?php if ($isHtmx) : ?>
 <modal-window>
-    <dialog class="bg-transparent grid grid-cols-3 grid-rows-3 h-full">
+    <dialog class="bg-transparent flex items-center justify-center mt-8">
 <?php endif; ?>
-<div class="row-start-2 col-start-2 bg-white p-6 rounded-md shadow-lg"
-    role="dialog"
-    aria-modal="true">
-    <?= $this->fetch('content') ?>
-</div>
+    <div class="bg-white p-6 rounded-md shadow-lg"
+        role="dialog"
+        aria-modal="true">
+        <?= $this->fetch('content') ?>
+    </div>
 <?php if ($isHtmx) : ?>
     </dialog>
 </modal-window>
