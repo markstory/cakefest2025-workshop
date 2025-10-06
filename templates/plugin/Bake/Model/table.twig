@@ -80,7 +80,7 @@ class {{ name }}Table extends Table{{ fileBuilder.classBuilder.implements ? ' im
         $this->addBehavior('{{ behavior }}'{{ (behaviorData ? (", " ~ Bake.exportArray(behaviorData, 2)|raw ~ '') : '')|raw }});
 {% endfor %}
 {% if 'slug' in fields %}
-    {%~ set slugConfig = {"label": displayField ?: 'title'} %}
+    {%~ set slugConfig = {"label": [displayField] ?: ['title']} %}
     {%~ if 'organization_id' in fields %}
         {%~ set slugConfig = slugConfig|merge({'scopeFields': ['organization_id']}) %}
     {%~ endif %}

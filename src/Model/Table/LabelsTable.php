@@ -48,7 +48,7 @@ class LabelsTable extends Table
 
         $this->addBehavior('Timestamp');
         $this->addBehavior('Sluggable', [
-            'label' => 'slug',
+            'label' => ['slug'],
             'scopeFields' => ['organization_id'],
         ]);
 
@@ -83,6 +83,11 @@ class LabelsTable extends Table
         $validator
             ->scalar('color')
             ->allowEmptyString('color');
+
+        $validator
+            ->scalar('title')
+            ->maxLength('title', 255)
+            ->allowEmptyString('title');
 
         return $validator;
     }
