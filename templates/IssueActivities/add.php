@@ -18,6 +18,7 @@
                 <?php
                     echo $this->Form->control('issue_id', ['options' => $issues]);
                     echo $this->Form->control('activity_type');
+                    echo $this->Form->control('description');
                 ?>
             </fieldset>
             <?= $this->Form->button(__('Submit')) ?>

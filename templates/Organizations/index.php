@@ -17,7 +17,7 @@
                     <th><?= $this->Paginator->sort('slug') ?></th>
                     <th><?= $this->Paginator->sort('name') ?></th>
                     <th><?= $this->Paginator->sort('created') ?></th>
-                    <th><?= $this->Paginator->sort('updated') ?></th>
+                    <th><?= $this->Paginator->sort('modified') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
@@ -28,7 +28,7 @@
                     <td class="text-right"><?= h($organization->slug) ?></td>
                     <td class="text-right"><?= h($organization->name) ?></td>
                     <td class="text-right"><?= h($organization->created) ?></td>
-                    <td class="text-right"><?= h($organization->updated) ?></td>
+                    <td class="text-right"><?= h($organization->modified) ?></td>
                     <td class="flex justify-center items-center gap-2">
                         <?= $this->Html->link(__('View'), ['action' => 'view', $organization->id], ['class' => 'hover:text-red-800']) ?>
                         <?= $this->Html->link(__('Edit'), ['action' => 'edit', $organization->id], ['class' => 'hover:text-red-800']) ?>

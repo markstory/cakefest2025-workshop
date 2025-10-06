@@ -19,6 +19,7 @@
                     <th><?= $this->Paginator->sort('color') ?></th>
                     <th><?= $this->Paginator->sort('created') ?></th>
                     <th><?= $this->Paginator->sort('modified') ?></th>
+                    <th><?= $this->Paginator->sort('title') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
@@ -31,6 +32,7 @@
                     <td class="text-right"><?= h($label->color) ?></td>
                     <td class="text-right"><?= h($label->created) ?></td>
                     <td class="text-right"><?= h($label->modified) ?></td>
+                    <td class="text-right"><?= h($label->title) ?></td>
                     <td class="flex justify-center items-center gap-2">
                         <?= $this->Html->link(__('View'), ['action' => 'view', $label->id], ['class' => 'hover:text-red-800']) ?>
                         <?= $this->Html->link(__('Edit'), ['action' => 'edit', $label->id], ['class' => 'hover:text-red-800']) ?>

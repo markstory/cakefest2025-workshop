@@ -29,6 +29,10 @@
                     <td><?= h($label->color) ?></td>
                 </tr>
                 <tr class="*:pb-2">
+                    <th class="text-left"><?= __('Title') ?></th>
+                    <td><?= h($label->title) ?></td>
+                </tr>
+                <tr class="*:pb-2">
                     <th class="text-left"><?= __('Id') ?></th>
                     <td><?= $this->Number->format($label->id) ?></td>
                 </tr>

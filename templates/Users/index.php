@@ -19,7 +19,7 @@
                     <th><?= $this->Paginator->sort('name') ?></th>
                     <th><?= $this->Paginator->sort('last_active') ?></th>
                     <th><?= $this->Paginator->sort('created') ?></th>
-                    <th><?= $this->Paginator->sort('updated') ?></th>
+                    <th><?= $this->Paginator->sort('modified') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
@@ -32,7 +32,7 @@
                     <td class="text-right"><?= h($user->name) ?></td>
                     <td class="text-right"><?= h($user->last_active) ?></td>
                     <td class="text-right"><?= h($user->created) ?></td>
-                    <td class="text-right"><?= h($user->updated) ?></td>
+                    <td class="text-right"><?= h($user->modified) ?></td>
                     <td class="flex justify-center items-center gap-2">
                         <?= $this->Html->link(__('View'), ['action' => 'view', $user->id], ['class' => 'hover:text-red-800']) ?>
                         <?= $this->Html->link(__('Edit'), ['action' => 'edit', $user->id], ['class' => 'hover:text-red-800']) ?>

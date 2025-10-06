@@ -37,8 +37,8 @@
                     <td><?= h($user->created) ?></td>
                 </tr>
                 <tr>
-                    <th class="text-left pb-2"><?= __('Updated') ?></th>
-                    <td><?= h($user->updated) ?></td>
+                    <th class="text-left pb-2"><?= __('Modified') ?></th>
+                    <td><?= h($user->modified) ?></td>
                 </tr>
                 <tr>
                     <th class="text-left pb-2"><?= __('Email Verified') ?></th>

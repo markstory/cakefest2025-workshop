@@ -37,6 +37,12 @@
                     <td><?= h($issueActivity->modified) ?></td>
                 </tr>
             </table>
+            <div class="text pb-2">
+                <strong><?= __('Description') ?></strong>
+                <blockquote>
+                    <?= $this->Text->autoParagraph(h($issueActivity->description)); ?>
+                </blockquote>
+            </div>
         </div>
     </div>
 </div>

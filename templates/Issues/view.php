@@ -62,6 +62,7 @@
                             <th class="text-left pb-2"><?= __('Color') ?></th>
                             <th class="text-left pb-2"><?= __('Created') ?></th>
                             <th class="text-left pb-2"><?= __('Modified') ?></th>
+                            <th class="text-left pb-2"><?= __('Title') ?></th>
                             <th class="actions"><?= __('Actions') ?></th>
                         </tr>
                         <?php foreach ($issue->labels as $label) : ?>
@@ -72,6 +73,7 @@
                             <td ><?= h($label->color) ?></td>
                             <td ><?= h($label->created) ?></td>
                             <td ><?= h($label->modified) ?></td>
+                            <td ><?= h($label->title) ?></td>
                             <td class="actions">
                                 <?= $this->Html->link(__('View'), ['controller' => 'Labels', 'action' => 'view', $label->id], ['class' => 'hover:text-red-800']) ?>
                                 <?= $this->Html->link(__('Edit'), ['controller' => 'Labels', 'action' => 'edit', $label->id], ['class' => 'hover:text-red-800']) ?>
@@ -100,6 +102,7 @@
                             <th class="text-left pb-2"><?= __('Activity Type') ?></th>
                             <th class="text-left pb-2"><?= __('Created') ?></th>
                             <th class="text-left pb-2"><?= __('Modified') ?></th>
+                            <th class="text-left pb-2"><?= __('Description') ?></th>
                             <th class="actions"><?= __('Actions') ?></th>
                         </tr>
                         <?php foreach ($issue->issue_activities as $issueActivity) : ?>
@@ -109,6 +112,7 @@
                             <td ><?= h($issueActivity->activity_type) ?></td>
                             <td ><?= h($issueActivity->created) ?></td>
                             <td ><?= h($issueActivity->modified) ?></td>
+                            <td ><?= h($issueActivity->description) ?></td>
                             <td class="actions">
                                 <?= $this->Html->link(__('View'), ['controller' => 'IssueActivities', 'action' => 'view', $issueActivity->id], ['class' => 'hover:text-red-800']) ?>
                                 <?= $this->Html->link(__('Edit'), ['controller' => 'IssueActivities', 'action' => 'edit', $issueActivity->id], ['class' => 'hover:text-red-800']) ?>

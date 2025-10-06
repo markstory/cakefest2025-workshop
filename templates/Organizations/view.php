@@ -33,8 +33,8 @@
                     <td><?= h($organization->created) ?></td>
                 </tr>
                 <tr>
-                    <th class="text-left pb-2"><?= __('Updated') ?></th>
-                    <td><?= h($organization->updated) ?></td>
+                    <th class="text-left pb-2"><?= __('Modified') ?></th>
+                    <td><?= h($organization->modified) ?></td>
                 </tr>
             </table>
             <div class="mt-5">
@@ -48,6 +48,7 @@
                             <th class="text-left pb-2"><?= __('Color') ?></th>
                             <th class="text-left pb-2"><?= __('Created') ?></th>
                             <th class="text-left pb-2"><?= __('Modified') ?></th>
+                            <th class="text-left pb-2"><?= __('Title') ?></th>
                             <th class="actions"><?= __('Actions') ?></th>
                         </tr>
                         <?php foreach ($organization->labels as $label) : ?>
@@ -58,6 +59,7 @@
                             <td ><?= h($label->color) ?></td>
                             <td ><?= h($label->created) ?></td>
                             <td ><?= h($label->modified) ?></td>
+                            <td ><?= h($label->title) ?></td>
                             <td class="actions">
                                 <?= $this->Html->link(__('View'), ['controller' => 'Labels', 'action' => 'view', $label->id], ['class' => 'hover:text-red-800']) ?>
                                 <?= $this->Html->link(__('Edit'), ['controller' => 'Labels', 'action' => 'edit', $label->id], ['class' => 'hover:text-red-800']) ?>
