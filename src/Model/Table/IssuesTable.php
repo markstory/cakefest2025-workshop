@@ -132,8 +132,8 @@ class IssuesTable extends Table
             $originalIds = collection($original)->sortBy('id')->extract('id')->toList();
             $currentIds = collection($entity->labels)->sortBy('id')->extract('id')->toList();
             if ($originalIds != $currentIds) {
-                $from = collection($original)->extract('name')->toList();
-                $to = collection($entity->labels)->extract('name')->toList();
+                $from = collection($original)->extract('title')->toList();
+                $to = collection($entity->labels)->extract('title')->toList();
                 $this->changes[] = IssueActivity::make(
                     issueId: $entity->id,
                     type: IssueActivityTypes::LabelsChanged,
