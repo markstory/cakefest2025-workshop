@@ -27,17 +27,18 @@ class IssueStream extends HTMLElement {
   }
 
   replaceTarget = (event: MessageEvent<string>) => {
-    console.log('replace contents');
     if (!this.targetEl) {
       return;
     }
     // This is not safe at all, but we trust our server, YOLO!
     this.targetEl.innerHTML = event.data;
+    console.log('updated contents');
   }
 
   disconnectedCallback() {
     if (this.source) {
       this.source.close();
+      console.log('closing source');
     }
     this.source = null;
   }
