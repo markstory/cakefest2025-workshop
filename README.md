@@ -4,8 +4,11 @@ This repository contains the code used for my cakefest 2025 session.
 
 The following branches contain different parts of the session:
 
-- feature-tour
-- sse
+- `bake-result-1` Initial schema and bake results.
+- `sluggable-behavior-bake` Started adding integration with bake and templates.
+- `modal-window-color-input`. Adding improved modal window, and custom input for
+  color fields and enums.
+- `master` streaming responses and SSE.
 
 ## Installation
 
